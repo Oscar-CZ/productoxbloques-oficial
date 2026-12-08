@@ -1,0 +1,174 @@
+% =====================================================================
+%  estilo-oficial.sty
+%  Estilo común para los documentos oficiales del Estado de
+%  Producto por Bloques. Compilar con XeLaTeX.
+% =====================================================================
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{estilo-oficial}[2026/12/03 Documentos oficiales]
+
+% ---------------------------------------------------------------------
+%  DATOS CONFIGURABLES (cambiar aquí y se actualiza en todas las leyes)
+% ---------------------------------------------------------------------
+\newcommand{\Estado}{Producto por Bloques}
+\newcommand{\EstadoMay}{PRODUCTO POR BLOQUES}
+\newcommand{\Moneda}{Producto}        % nombre de la moneda oficial (masculino)
+\newcommand{\Monedas}{Productos}      % plural
+\newcommand{\MonedaAbr}{Pr}           % abreviatura
+\newcommand{\FechaPub}{3 de diciembre de 2026}
+\newcommand{\AnoEstado}{Año I}
+\newcommand{\Autoridad}{El Gobierno del Estado de \Estado, en ejercicio de
+  la facultad normativa que le confiere la Constitución del Estado}
+% Canales oficiales (Discord)
+\newcommand{\CanalTribunal}{\texttt{\#tribunal}}
+\newcommand{\CanalDiario}{\texttt{\#diario-oficial}}
+\newcommand{\CanalContratos}{\texttt{\#contratos}}
+\newcommand{\CanalCatastro}{\texttt{\#catastro}}
+
+% ---------------------------------------------------------------------
+%  PAQUETES
+% ---------------------------------------------------------------------
+\RequirePackage[spanish,es-noshorthands]{babel}
+\RequirePackage{fontspec}
+\setmainfont{TeX Gyre Pagella}
+\RequirePackage[letterpaper,top=2.6cm,bottom=2.6cm,left=2.8cm,right=2.8cm,
+  headheight=30pt,footskip=36pt]{geometry}
+\RequirePackage{microtype}
+\RequirePackage[dvipsnames]{xcolor}
+\RequirePackage{tikz}
+\RequirePackage{fancyhdr}
+\RequirePackage{lastpage}
+\RequirePackage{enumitem}
+\RequirePackage{booktabs}
+\RequirePackage{tabularx}
+\RequirePackage{titlesec}
+\RequirePackage[hidelinks]{hyperref}
+
+\definecolor{tinta}{HTML}{1F1A17}
+\definecolor{vino}{HTML}{6B1E23}
+\definecolor{oro}{HTML}{9C7A3C}
+\color{tinta}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em}
+\linespread{1.08}
+\setlength{\emergencystretch}{2.5em}
+
+% ---------------------------------------------------------------------
+%  EMBLEMA OFICIAL: logo de la cruz (archivo logo-cruz.png)
+%  \Emblema[escala]  -> 1 equivale a 2.6 cm de alto
+% ---------------------------------------------------------------------
+\RequirePackage{graphicx}
+\newcommand{\Emblema}[1][1]{%
+  \includegraphics[height=#1\dimexpr 2.6cm\relax]{logo-cruz.png}}
+
+% ---------------------------------------------------------------------
+%  ENCABEZADO Y PIE
+% ---------------------------------------------------------------------
+\newcommand{\TituloCorto}{}
+\newcommand{\AvisoMojang}{{\scriptsize\color{tinta!70}NO ES UN PRODUCTO OFICIAL DE MINECRAFT. NO ESTÁ APROBADO POR MOJANG NI POR MICROSOFT, NI ASOCIADO CON ELLOS.}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\raisebox{-0.32\height}{\Emblema[0.28]}\hspace{0.5em}\footnotesize\color{vino}\textsc{Diario Oficial del Estado de \Estado}}
+\fancyhead[R]{\footnotesize\color{vino}\textsc{\TituloCorto}}
+\fancyfoot[C]{\footnotesize Página \thepage\ de \pageref{LastPage}\par\vspace{0.2em}\AvisoMojang}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{oro}\leaders\hrule height \headrulewidth\hfill}}
+\fancypagestyle{portada}{%
+  \fancyhf{}\renewcommand{\headrulewidth}{0pt}%
+  \fancyfoot[C]{\footnotesize Página \thepage\ de \pageref{LastPage}\par\vspace{0.2em}\AvisoMojang}}
+
+% ---------------------------------------------------------------------
+%  PORTADA / ENCABEZADO DE LA LEY
+%  \Ley{TÍTULO EN MAYÚSCULAS}{Título corto}{Núm. decreto}{el Código ... (con artículo)}
+% ---------------------------------------------------------------------
+\newcommand{\Ley}[4]{%
+  \renewcommand{\TituloCorto}{#2}%
+  \thispagestyle{portada}%
+  \begin{center}
+    \Emblema[1.25]\par\vspace{0.7em}
+    {\large\scshape\color{vino} Estado de \Estado}\par\vspace{0.2em}
+    {\small\scshape Diario Oficial \;·\; \AnoEstado \;·\; Decreto núm.~#3}\par
+    \vspace{0.4em}{\color{oro}\rule{0.55\linewidth}{0.6pt}}\par\vspace{1.0em}
+    {\LARGE\bfseries #1}\par\vspace{0.8em}
+    {\small\itshape Publicada en el Diario Oficial el \FechaPub}\par
+    \vspace{0.4em}{\color{oro}\rule{0.55\linewidth}{0.6pt}}\par
+  \end{center}
+  \vspace{0.6em}
+  {\small Al margen, el emblema del Estado. \Autoridad, ha tenido a bien
+  expedir el siguiente}\par
+  \begin{center}\textbf{\scshape Decreto}\end{center}
+  {\small \textbf{Único.} Se expide #4, para quedar como sigue:}\par
+  \vspace{0.4em}
+  \begin{center}{\large\bfseries #1}\end{center}
+}
+
+% ---------------------------------------------------------------------
+%  ESTRUCTURA: Títulos, Capítulos, Artículos
+% ---------------------------------------------------------------------
+\newcounter{titulo}
+\newcounter{capitulo}[titulo]
+\newcounter{articulo}
+
+\newcommand{\Titulo}[2]{%
+  \stepcounter{titulo}%
+  \par\vspace{1.2em}%
+  \begin{center}
+    {\large\bfseries\scshape Título #1}\par\vspace{0.15em}
+    {\bfseries\scshape #2}
+  \end{center}\nopagebreak\vspace{0.2em}}
+
+\newcommand{\Capitulo}[2]{%
+  \stepcounter{capitulo}%
+  \par\vspace{0.7em}%
+  \begin{center}
+    {\bfseries Capítulo #1}\par
+    {\itshape #2}
+  \end{center}\nopagebreak}
+
+\newcommand{\Art}{%
+  \refstepcounter{articulo}%
+  \par\vspace{0.35em}%
+  \textbf{Artículo~\arabic{articulo}\ifnum\value{articulo}<10 o\fi.}\enspace}
+% Nota: los artículos 1 a 9 se escriben con ordinal (1o.), como en la
+% legislación mexicana.
+
+% Fracciones (I., II., III.) e incisos (a), b), c))
+\newlist{fracciones}{enumerate}{1}
+\setlist[fracciones]{label=\Roman*.,leftmargin=2.6em,labelsep=0.6em,
+  itemsep=0.15em,topsep=0.25em,align=right}
+\newlist{incisos}{enumerate}{1}
+\setlist[incisos]{label=\alph*),leftmargin=2.2em,itemsep=0.1em,topsep=0.1em}
+
+% ---------------------------------------------------------------------
+%  TRANSITORIOS Y FIRMAS
+% ---------------------------------------------------------------------
+\newcommand{\Transitorios}{%
+  \par\vspace{1.4em}
+  \begin{center}{\bfseries\scshape Transitorios}\end{center}}
+\newcommand{\Transitorio}[1]{\par\vspace{0.3em}\textbf{#1.}\enspace}
+
+\newcommand{\Firmas}{%
+  \par\vspace{1.6em}
+  {\small Dado en la sede del Gobierno del Estado de \Estado, el \FechaPub.}\par
+  \vspace{3.2em}
+  \noindent
+  \begin{minipage}[t]{0.45\linewidth}\centering
+    \rule{0.85\linewidth}{0.4pt}\par
+    \textbf{El Presidente del Estado}\par
+    {\small Nombre y firma}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.45\linewidth}\centering
+    \rule{0.85\linewidth}{0.4pt}\par
+    \textbf{El Juez del Estado}\par
+    {\small Nombre y firma (refrendo)}
+  \end{minipage}\par
+  \vspace{2.2em}
+  \begin{center}\Emblema[0.6]\end{center}}
+
+% Recuadro para notas del redactor (borrar antes de publicar)
+\newcommand{\NotaRedactor}[1]{%
+  \par\vspace{0.3em}\noindent
+  \fcolorbox{oro}{oro!8}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{%
+  \footnotesize\textbf{Nota de redacción:} #1}}\par}
+
+\endinput

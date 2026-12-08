@@ -1,0 +1,136 @@
+\documentclass[11pt]{article}
+\usepackage{estilo-oficial}
+\usepackage{multicol}
+\usepackage{needspace}
+\setlength{\columnsep}{1.4em}
+\setlength{\columnseprule}{0.3pt}
+\renewcommand{\columnseprulecolor}{\color{oro}}
+
+% Renglones de la tabla
+\newcommand{\Letra}[1]{\par\vspace{0.55em}\needspace{3\baselineskip}%
+  {\color{vino}\bfseries\normalsize #1}\par\nointerlineskip\vspace{0.15em}%
+  {\color{oro}\hrule height 0.4pt}\vspace{0.25em}}
+\newcommand{\Obj}[4]{\par\noindent\hangindent=1em\hangafter=1
+  \rightskip=0pt plus 6em\relax\parfillskip=0pt\relax\spaceskip=0.33em plus 0.05em minus 0.05em\relax
+  #1\nobreak\leaders\hbox to 0.45em{\hss.\hss}\hfill\nobreak
+  \makebox[3.9em][r]{#2}\makebox[2.6em][r]{\color{tinta!55}#3}\makebox[3.4em][r]{\textbf{#4}}}
+\newcommand{\SinPrecio}[2]{\par\noindent\hangindent=1em\hangafter=1
+  \rightskip=0pt plus 6em\relax\parfillskip=0pt\relax\spaceskip=0.33em plus 0.05em minus 0.05em\relax
+  #1\nobreak\leaders\hbox to 0.45em{\hss.\hss}\hfill\nobreak{\itshape\color{tinta!70}#2}}
+\newcommand{\Encabezado}{\par\noindent{\bfseries Objeto}\hfill
+  \makebox[3.9em][r]{\bfseries Unidad}\makebox[2.6em][r]{\bfseries Ap.}%
+  \makebox[3.4em][r]{\bfseries Stack}\par\vspace{0.1em}{\color{oro}\hrule}\vspace{0.2em}}
+
+
+\begin{document}
+
+\Ley{TABLA OFICIAL DE EQUIVALENCIAS DEL ESTADO DE \EstadoMay}
+    {Tabla Oficial de Equivalencias}{006}
+    {la Tabla Oficial de Equivalencias del Estado de \Estado, a que se
+     refiere la Ley de Comercio y Moneda}
+
+% =====================================================================
+\Titulo{Primero}{Disposiciones generales}
+
+\Capitulo{Único}{Alcance, unidades y reglas de valuación}
+
+\Art La presente Tabla fija el precio oficial, en \Monedas{} (\MonedaAbr),
+de los objetos del juego, para los efectos de la Ley de Comercio y Moneda,
+del Código Penal y de las demás leyes del Estado.
+
+\Art La Tabla comprende todos los objetos de \emph{Minecraft: Java
+Edition}, versión 26.1.2, designados con su nombre oficial en español de
+México. Los objetos que se agreguen al juego en versiones posteriores
+serán valuados por el Tesoro mientras se actualiza esta Tabla.
+
+\Art Para cada objeto se indican:
+\begin{fracciones}
+  \item \textbf{Unidad:} el precio de un solo objeto;
+  \item \textbf{Apila:} la cantidad máxima que el juego permite apilar en
+        una casilla (64, 16 o 1), y
+  \item \textbf{Stack:} el precio de una pila completa, que es el
+        resultado de multiplicar los dos anteriores.
+\end{fracciones}
+Los pagos se redondean a dos decimales en cada operación.
+
+\Art Los precios se determinaron conforme a las siguientes reglas:
+\begin{fracciones}
+  \item Los materiales base fueron valuados por el Tesoro según su rareza
+        y la facilidad con que pueden obtenerse, incluyendo la
+        posibilidad de producirlos mediante granjas;
+  \item Los objetos fabricados valen la suma de los materiales de su
+        receta más barata, dividida entre las unidades que produce;
+  \item Los objetos de netherita valen lo mismo que su equivalente de
+        diamante, más un lingote de netherita y una plantilla de
+        herrería de mejora, que se consumen al fabricarlos, y
+  \item Las variantes oxidadas, de color o dañadas de un objeto valen lo
+        mismo que el objeto original, salvo que la Tabla diga otra cosa.
+\end{fracciones}
+
+\Art Los objetos encantados, las pociones, las flechas con efecto, los
+libros escritos, los mapas y las estrellas de fuegos artificiales serán
+valuados por el Tesoro a solicitud de parte, atendiendo a sus efectos.
+Las herramientas, armas y armaduras usadas valen el precio de la Tabla
+en proporción a la durabilidad que les quede.
+
+\Art Además de los objetos del juego, el Estado vende el chunk adicional
+de superficie a que se refiere la Ley de Propiedad y Territorio, al
+precio de 50~\MonedaAbr.
+
+\Art Los objetos que no pueden obtenerse en el modo supervivencia no
+tienen precio, no pueden ser objeto de comercio y quien los posea deberá
+reportarlo a la Administración del Servidor. El huevo de dragón es un
+bien único del Estado y no tiene precio de Tabla.
+
+\Art Esta Tabla no obliga a los particulares en sus tratos entre sí, ni
+obliga al Estado a comprar. El Estado solo compra mediante solicitudes de
+venta y pedidos públicos, conforme a la Ley de Comercio y Moneda.
+
+\Transitorios
+
+\Transitorio{Primero} La presente Tabla entrará en vigor al día siguiente
+de su publicación en el Diario Oficial y sustituye cualquier lista de
+precios anterior.
+
+\Transitorio{Segundo} El Tesoro podrá modificar esta Tabla en los
+términos de la Ley de Comercio y Moneda.
+
+\Firmas
+
+% =====================================================================
+\clearpage
+\begin{center}
+  {\large\bfseries\scshape Sección I}\par\vspace{0.2em}
+  {\bfseries Objetos con precio}\par\vspace{0.2em}
+  {\small\itshape Ordenados alfabéticamente. Precios en \Monedas{}
+  (\MonedaAbr). «Ap.»: cantidad que se apila. El guion indica que el objeto no se apila.}
+\end{center}
+\vspace{0.3em}
+
+\begin{multicols}{2}
+\footnotesize
+\setlength{\parskip}{0.5pt}
+\hyphenpenalty=10000\exhyphenpenalty=10000
+\Encabezado
+\input{tabla-filas}
+\end{multicols}
+
+% =====================================================================
+\clearpage
+\begin{center}
+  {\large\bfseries\scshape Sección II}\par\vspace{0.2em}
+  {\bfseries Objetos sin precio de Tabla}\par\vspace{0.2em}
+  {\small\itshape \textbf{No obtenible}: no puede conseguirse en modo
+  supervivencia. \textbf{Tesoro}: lo valúa el Tesoro a solicitud de parte.
+  \textbf{Bien único}: pertenece al Estado.}
+\end{center}
+\vspace{0.3em}
+
+\begin{multicols}{2}
+\footnotesize
+\setlength{\parskip}{0.5pt}
+\hyphenpenalty=10000\exhyphenpenalty=10000
+\input{tabla-sinprecio}
+\end{multicols}
+
+\end{document}

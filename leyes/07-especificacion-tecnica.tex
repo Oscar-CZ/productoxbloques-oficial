@@ -1,0 +1,556 @@
+\documentclass[11pt]{article}
+\usepackage{estilo-oficial}
+\usepackage{longtable}
+\usepackage{array}
+\usetikzlibrary{arrows.meta,positioning}
+
+\renewcommand{\TituloCorto}{Especificación Técnica del Servidor}
+\newcommand{\cmd}[1]{\texttt{\small #1}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\setlength{\LTpre}{0.4em}\setlength{\LTpost}{0.4em}
+
+% Fila del catálogo: acción, quién, fundamento, cómo
+\newcommand{\Acc}[4]{#1 & #2 & #3 & #4 \\ \midrule}
+\newcommand{\Grupo}[1]{\multicolumn{4}{l}{\cellcolor{oro!12}\bfseries\color{vino} #1} \\ \midrule}
+\usepackage{colortbl}
+
+\newenvironment{catalogo}{%
+  \footnotesize\setlength{\tabcolsep}{3.5pt}\renewcommand{\arraystretch}{1.15}%
+  \begin{longtable}{L{4.5cm} L{2.0cm} L{1.5cm} L{6.85cm}}
+  \toprule
+  \textbf{Acción} & \textbf{Quién} & \textbf{Fund.} & \textbf{Cómo se hace en el servidor} \\
+  \midrule\endhead
+  \bottomrule\endfoot}{\end{longtable}}
+
+\newenvironment{comandos}{%
+  \footnotesize\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.15}%
+  \begin{longtable}{L{5.2cm} L{2.4cm} L{7.35cm}}
+  \toprule
+  \textbf{Comando} & \textbf{Quién} & \textbf{Qué hace} \\
+  \midrule\endhead
+  \bottomrule\endfoot}{\end{longtable}}
+
+\newcommand{\Sec}[1]{\par\vspace{1.1em}{\large\bfseries\color{vino}#1}\par\nopagebreak\vspace{0.1em}{\color{oro}\hrule}\vspace{0.4em}}
+\newcommand{\Sub}[1]{\par\vspace{0.7em}{\bfseries #1}\par\nopagebreak\vspace{0.15em}}
+
+\begin{document}
+\thispagestyle{portada}
+\begin{center}
+  \Emblema[1.25]\par\vspace{0.7em}
+  {\large\scshape\color{vino} Estado de \Estado}\par\vspace{0.2em}
+  {\small\scshape Administración del Servidor \;·\; Documento técnico DT-001}\par
+  \vspace{0.4em}{\color{oro}\rule{0.55\linewidth}{0.6pt}}\par\vspace{1.0em}
+  {\LARGE\bfseries ESPECIFICACIÓN TÉCNICA DEL SERVIDOR}\par\vspace{0.5em}
+  {\large Funciones, plugins y eventos necesarios para aplicar las leyes del Estado}\par\vspace{0.8em}
+  {\small\itshape \FechaPub}\par
+  \vspace{0.4em}{\color{oro}\rule{0.55\linewidth}{0.6pt}}\par
+\end{center}
+\vspace{0.8em}
+
+% =====================================================================
+\Sec{1. Objeto y principios}
+
+Este documento traduce las seis leyes del Estado a funciones del servidor.
+Enumera todo lo que cada persona y cada autoridad puede o debe hacer según
+las leyes, e indica con qué plugin o comando se hace. Sirve para elegir los
+plugins existentes y para diseñar los propios. Para cumplirlas se necesitan
+14 plugins existentes y 9 plugins propios, incluido el de Eventos.
+
+Principios que todo plugin debe respetar:
+\begin{fracciones}
+  \item \textbf{Cliente vanilla.} Todo corre del lado del servidor; ningún
+        plugin puede exigir mods al jugador.
+  \item \textbf{Discord opcional para jugar.} Todo trámite (denuncias,
+        notificaciones, Diario Oficial, solicitudes) debe poder hacerse
+        también dentro del juego (LC~13, CPJ~6 y 11).
+  \item \textbf{Productos solo en el servidor.} El saldo vive en la base de
+        datos del servidor; ningún bot, hoja o sistema externo lleva
+        saldos (LCM~5 y 6).
+  \item \textbf{Sin compra automática.} El Estado solo compra por solicitud
+        aprobada o pedido público (LCM~9).
+  \item \textbf{Todo deja registro.} Pagos, terrenos, condenas, sentencias y
+        premios quedan en registros consultables como prueba (CPJ~8 y 9).
+  \item \textbf{Sin ventajas pagadas ni azar.} Nada se compra con dinero real
+        y no hay apuestas, rifas ni cajas aleatorias (LC~8, CP~27 y 28;
+        Directrices de Uso de Minecraft).
+\end{fracciones}
+
+\textbf{Abreviaturas de fundamento:} LC Ley de Ciudadanía (Decreto 001);
+LPT Ley de Propiedad y Territorio (002); LCM Ley de Comercio y Moneda (003);
+CP Código Penal (004); CPJ Código de Procedimientos Judiciales (005);
+TOE Tabla Oficial de Equivalencias (006). El número es el artículo.
+
+% =====================================================================
+\Sec{2. Base del servidor}
+
+\begin{center}\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{L{3.0cm} L{5.4cm} X}
+\toprule
+\textbf{Elemento} & \textbf{Decisión} & \textbf{Motivo} \\ \midrule
+Software & Paper 26.1.2, Java 25 & Es la versión de la Tabla Oficial; plugins sin mods \\
+Modo online & \cmd{online-mode=true} & Exigir cuenta original (LC~7) \\
+Acceso & Lista blanca & La dirección de acceso es reservada (LC~10) \\
+Permisos & LuckPerms, con grupos y permisos temporales & Cargos, suspensiones y visitantes \\
+Aviso & MOTD, tablón del spawn y Discord & Aviso de no afiliación con Mojang \\
+Respaldos & Mundo y bases de datos, diario, 14 días & Condenas y economía dependen de los datos \\
+Base de datos & SQLite al inicio; MySQL si crece & Compartida por los plugins propios \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\Sub{Grupos de permisos}
+\begin{center}\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{L{2.6cm} L{4.2cm} X}
+\toprule
+\textbf{Grupo} & \textbf{Quién} & \textbf{Puede, además de lo del grupo anterior} \\ \midrule
+\cmd{visitante} & Prueba de hasta 7 días & Jugar y construir en zona libre; sin terrenos, voto ni ventas al Estado \\
+\cmd{ciudadano} & Pagó la cuota & Reclamar terrenos, comerciar, votar, denunciar, inscribirse en eventos \\
+\cmd{tesoro} & Titular del Tesoro & Emitir Productos, resolver solicitudes, pedidos y depósitos \\
+\cmd{juez} & Juez del Estado (o suplente) & Consultar registros, dictar cautelares y sentencias \\
+\cmd{presidente} & Presidente del Estado & Decretos, zonas, expropiación, informe mensual, puestos, eventos \\
+\cmd{admin} & Administración del Servidor & Medidas técnicas urgentes, ejecutar condenas, respaldos \\
+\bottomrule
+\end{tabularx}
+\end{center}
+Los cargos se dan como permisos encima de \cmd{ciudadano}, para que las
+autoridades sigan siendo ciudadanos. Un cargo se retira automáticamente con
+la destitución (CP~9).
+
+% =====================================================================
+\Sec{3. Catálogo de acciones}
+
+Cada fila es algo que una ley permite u ordena. La última columna dice cómo
+se hace en el servidor; los nombres en negritas son plugins propios.
+
+\begin{catalogo}
+\Grupo{Ciudadanía (Decreto 001)}
+\Acc{Conocer cuota, contenido y precios antes de pagar}{Cualquier persona}{LC 8}{Mensaje fijo en el Discord y página pública; \cmd{/info} para visitantes}
+\Acc{Pagar la cuota y recibir comprobante}{Cualquier persona}{LC 7, 8}{Pago a la Administración; \textbf{Registro Civil} \cmd{/ciudadano alta} lo registra y emite comprobante}
+\Acc{Recibir la dirección de acceso en privado}{Nuevo ciudadano}{LC 10}{Mensaje directo de la Administración; nunca en canales públicos}
+\Acc{Entrar a prueba hasta 7 días}{Cualquier persona}{LC 5}{\textbf{Registro Civil} \cmd{/visitante}; vence sola y sale de la lista blanca}
+\Acc{Consultar el Registro de Ciudadanos}{Todos}{LC 11}{\cmd{/registro [jugador]}; datos de pago ocultos}
+\Acc{Consultar su historial de pagos}{Titular, admin}{LC 8}{\cmd{/pagos}}
+\Acc{Vincular cuenta de Discord (opcional)}{Ciudadano}{LC 7}{DiscordSRV \cmd{/discord link}}
+\Acc{Pedir autorización de cuenta alterna}{Ciudadano}{LC 12}{\cmd{/alterna solicitar <cuenta>}; la aprueba la Administración; sin derechos políticos}
+\Acc{Registrar o disolver un vínculo (pareja, familia, compañía)}{Ciudadanos}{LC 16, 17}{\textbf{Registro Civil} \cmd{/vinculo crear|aceptar|salir}; requiere a todos}
+\Acc{Impedir votos con conflicto de interés}{Sistema}{LC 18}{\textbf{Eventos} y \textbf{Tribunal} consultan vínculos y equipos antes de aceptar un voto o jurado}
+\Acc{Presentar peticiones y recibir respuesta}{Todos}{LC 13, 14}{\textbf{Gobierno} \cmd{/peticion <autoridad> <texto>}; plazo y estado visibles}
+\Acc{Proponer iniciativas de ley}{Ciudadano}{LC 13}{\textbf{Gobierno} \cmd{/iniciativa}; queda pública para comentarios}
+\Acc{Votar y ser votado}{Ciudadano}{LC 13}{\textbf{Gobierno} \cmd{/votar}, \cmd{/candidatura}}
+\Acc{Renunciar a la ciudadanía}{Ciudadano}{LC 20, 23}{\cmd{/renunciar} con confirmación y sucesor opcional de terrenos (LPT 11)}
+\Acc{Volver tras renunciar, con la cuota vigente}{Exciudadano}{LC 22}{Mismo trámite de alta; bloqueado si hubo destierro}
+\Acc{Medida técnica urgente e informe en 24 h}{Admin}{LC 4}{LiteBans o \cmd{/congelar}; \textbf{Tribunal} crea el aviso al Juez automáticamente}
+\Acc{Publicar en el Diario Oficial}{Autoridades}{LC 2}{\textbf{Gobierno} \cmd{/diario publicar}: va al canal y al tablón del spawn}
+
+\Grupo{Territorio (Decreto 002)}
+\Acc{Ver en qué zona está}{Todos}{LPT 4, 5}{WorldGuard: título al entrar y salir de cada zona; mapa web con capas}
+\Acc{Delimitar zonas por decreto}{Presidente}{LPT 5}{\textbf{Gobierno} \cmd{/zona definir <tipo>} crea la región con sus reglas}
+\Acc{Autorizar construcción en zona pública}{Presidente}{LPT 6}{\cmd{/zona permiso <jugador> <región>}}
+\Acc{Colaborar en obras públicas}{Ciudadano}{LPT 7}{\textbf{Gobierno} \cmd{/obra fichar}; se paga por hora (LCM 15)}
+\Acc{Extraer en zona de explotación}{Ciudadano}{LPT 8}{Región sin reclamos ni construcción permanente}
+\Acc{Regenerar la zona de explotación con aviso de 3 días}{Gobierno}{LPT 9}{\textbf{Gobierno} programa aviso y regeneración (mundo de recursos o \cmd{//regen})}
+\Acc{Construir en zona libre sin reclamo}{Todos}{LPT 10}{Permitido; sin protección frente a terceros}
+\Acc{Reclamar terreno (16 chunks, 10 bloques de separación)}{Ciudadano}{LPT 12, 13}{GriefPrevention; \textbf{Catastro} valida distancia, zona y suspensión}
+\Acc{Acuerdo de vecinos para no respetar la distancia}{Dos ciudadanos}{LPT 12}{\textbf{Catastro} \cmd{/vecino acuerdo <jugador>}, ambos confirman}
+\Acc{Ampliar el límite de superficie}{Presidente}{LPT 13}{\textbf{Catastro} \cmd{/limite <jugador> <chunks>}}
+\Acc{Comprar chunks adicionales (50 Pr)}{Ciudadano}{LPT 13, TOE 6}{\textbf{Catastro} \cmd{/chunks comprar <n>}; cobra el \textbf{Tesoro}}
+\Acc{Inscribir terreno en el Catastro (3 días)}{Ciudadano}{LPT 14}{Automático al reclamar; publica en \cmd{\#catastro}}
+\Acc{Consultar el Catastro}{Todos}{LPT 3, 14}{\cmd{/catastro [jugador|aquí]}; mapa web}
+\Acc{Dar o quitar permisos en su terreno}{Propietario}{LPT 16}{GriefPrevention \cmd{/trust}, \cmd{/containertrust}, \cmd{/untrust}}
+\Acc{Vender, permutar o donar un terreno}{Propietario}{LPT 11}{\textbf{Catastro} \cmd{/terreno transferir <jugador> [precio]} con depósito en el Tesoro}
+\Acc{Arrendar un terreno o parte}{Propietario}{LPT 17, LCM 22}{\textbf{Catastro} \cmd{/terreno arrendar}: permisos temporales + cobro periódico}
+\Acc{Registrar copropiedad, decidir por mayoría, pedir división}{Copropietarios}{LPT 19}{\textbf{Catastro} \cmd{/terreno copropietario}, \cmd{/terreno votar}, \cmd{/terreno dividir}}
+\Acc{Avisar ausencia de hasta 90 días}{Propietario}{LPT 22}{\cmd{/ausencia <días>}; suspende el conteo de abandono}
+\Acc{Aviso de abandono a 30 días y caducidad a 15 más}{Gobierno}{LPT 20, 21}{\textbf{Catastro}: aviso en \cmd{\#catastro}, mensaje directo y correo del juego}
+\Acc{Destino de terrenos caducos}{Presidente}{LPT 23}{\cmd{/caduco conservar|adjudicar|liberar}; bienes al Tesoro}
+\Acc{Expropiar con decreto e indemnizar}{Presidente}{LPT 24--26}{\textbf{Catastro} \cmd{/expropiar}: publica, abre plazo de 5 días y crea la indemnización}
+\Acc{Impugnar una expropiación (5 días)}{Afectado}{LPT 26}{\textbf{Tribunal} \cmd{/demanda} tipo expropiación}
+\Acc{Desactivar granjas que dañan el rendimiento}{Admin}{LPT 18}{Límites de Paper; aviso al titular}
+
+\Grupo{Comercio y moneda (Decretos 003 y 006)}
+\Acc{Consultar saldo y pagar}{Ciudadano}{LCM 6}{\textbf{Tesoro} \cmd{/saldo}, \cmd{/pagar}}
+\Acc{Comerciar o hacer trueque a precio libre}{Todos}{LCM 2}{Comercio directo, \cmd{/trade} seguro de \textbf{Tesoro}, o tiendas con letrero}
+\Acc{Consultar el precio oficial de un objeto}{Todos}{LCM 8, TOE}{\cmd{/precio <objeto>}; con descuento por durabilidad (TOE 5)}
+\Acc{Comprar en la Casa de Comercio}{Ciudadano}{LCM 12}{\textbf{Tesoro} \cmd{/casa [catálogo]}: menú solo de venta, según existencias}
+\Acc{Habilitar objetos, precios, existencias y catálogos de evento}{Tesoro}{LCM 12}{Archivo \texttt{tienda.yml}; \cmd{/casa habilitar|precio|existencias|catalogo}}
+\Acc{Ofrecer en venta al Estado (sin límite)}{Ciudadano}{LCM 13}{\cmd{/vender <objeto> <cantidad>}; el bien queda apartado}
+\Acc{Resolver solicitudes en 3 días}{Tesoro}{LCM 13}{\cmd{/tesoro solicitudes}: aceptar todo, parte o nada; vencida = rechazada}
+\Acc{Publicar y atender pedidos públicos}{Tesoro, ciudadano}{LCM 16}{\cmd{/pedido crear}, \cmd{/pedido entregar}}
+\Acc{Registrar cada emisión y publicar el informe mensual}{Tesoro, Presidente}{LCM 17}{Registro automático; \cmd{/tesoro informe [mes]}}
+\Acc{Pagar sueldos, recompensas y premios}{Presidente, Tesoro}{LCM 15}{\cmd{/tesoro emitir <jugador> <monto> <vía>}; premios desde \textbf{Eventos}}
+\Acc{Valuar encantados, pociones y bienes no previstos}{Tesoro}{TOE 5, LCM 13}{\cmd{/valuar} con el objeto en la mano}
+\Acc{Modificar la Tabla con aviso de 7 días}{Tesoro}{LCM 10}{\cmd{/tabla cambiar}: programa el cambio y lo publica}
+\Acc{Celebrar contratos con prueba}{Partes}{LCM 19--22}{\cmd{/contrato crear}: texto, partes, plazos; copia a \cmd{\#contratos} o libro firmado}
+\Acc{Depositar bienes en garantía}{Partes}{LCM 23}{\cmd{/contrato depositar}; el Tesoro entrega cuando ambas cumplen}
+\Acc{Préstamos entre particulares}{Partes}{LCM 22}{Contrato con \cmd{/pagar}; prueba en \cmd{/movimientos}}
+\Acc{Abrir cuenta de grupo (familia, compañía, sociedad)}{Ciudadanos}{LCM 31}{\cmd{/cuenta crear|agregar|pagar}; roles titular, gasta, ve}
+\Acc{Congelar una cuenta}{Tesoro}{LCM 32}{\cmd{/tesoro congelar}; recibe pero no paga}
+\Acc{Pedir un préstamo del Estado}{Ciudadano}{LCM 33--35}{\cmd{/prestamo solicitar}; aprueba el Tesoro con \cmd{/tesoro prestamo aprobar}; cuota semanal automática}
+\Acc{Ahorrar con interés}{Ciudadano}{LCM 36}{\cmd{/ahorro depositar|retirar}; interés semanal automático}
+\Acc{Demandar un incumplimiento}{Afectado}{LCM 24}{\textbf{Tribunal} \cmd{/demanda}}
+\Acc{Pedir y usar un puesto del mercado}{Ciudadano}{LCM 26, 27}{\cmd{/puesto solicitar}; ChestShop en el puesto; reasignación tras 14 días sin actividad}
+\Acc{Cobrar la renta de los puestos}{Presidente}{LCM 26}{Cargo periódico automático del \textbf{Tesoro}}
+\Acc{Respetar el precio del letrero}{Vendedor}{LCM 28}{ChestShop cobra el precio publicado}
+
+\Grupo{Duelos y penas (Decreto 004)}
+\Acc{Retar y aceptar un duelo}{Ciudadano}{CP 14, 15}{\textbf{Duelos} \cmd{/duelo <jugador>}, \cmd{/duelo aceptar}}
+\Acc{Defensa propia y consentimiento como excluyentes}{Juez}{CP 8}{CoreProtect y registros de daño muestran quién atacó primero}
+\Acc{Reportar una falla para no cometer delito}{Todos}{CP 8, 26}{\cmd{/reportar falla}: privado a la Administración; recompensa opcional}
+\Acc{Imponer amonestación, multa, decomiso, trabajo, suspensión, destierro, destitución}{Juez (por sentencia)}{CP 9}{\textbf{Condenas}; suspensión y destierro con LiteBans; destitución quita el permiso de cargo}
+\Acc{Reparar el daño}{Condenado}{CP 10}{CoreProtect \cmd{/co rollback} o pago en Productos}
+\Acc{Detectar reincidencia (60 días)}{Juez}{CP 13}{\textbf{Condenas} la marca en el expediente}
+\Acc{Cumplir trabajo en obras públicas}{Condenado}{CP 9}{\textbf{Gobierno} \cmd{/obra fichar} sin pago, hasta cubrir las horas}
+
+\Grupo{Justicia (Decreto 005)}
+\Acc{Denunciar}{Cualquier persona}{CPJ 11}{\textbf{Tribunal} \cmd{/denuncia} en el juego o en \cmd{\#tribunal}; toma coordenadas y hora}
+\Acc{Admitir o desechar en 48 h}{Juez}{CPJ 12}{\cmd{/tribunal admitir|desechar <exp> <motivo>}}
+\Acc{Contestar y pedir audiencia (3 días)}{Denunciado}{CPJ 13}{\cmd{/contestar <exp>}}
+\Acc{Excusarse o recusar al Juez}{Juez, partes}{CPJ 2}{\cmd{/recusar <exp> <motivo>}}
+\Acc{Designar juez suplente o sortearlo}{Partes, sistema}{CPJ 3}{Sorteo entre ciudadanos con 30 días o más}
+\Acc{Notificar en Discord o en el juego}{Sistema}{CPJ 6}{Mención en \cmd{\#tribunal}; correo y libro en el juego si no usa Discord}
+\Acc{Aportar pruebas}{Partes}{CPJ 8}{\cmd{/prueba <exp>}: capturas, enlaces, libros firmados}
+\Acc{Pedir registros técnicos (3 días)}{Juez}{CPJ 10}{\cmd{/registros <exp> <zona> <fechas>}: consulta CoreProtect}
+\Acc{Inspeccionar dentro del servidor}{Juez}{CPJ 8}{Modo espectador temporal}
+\Acc{Dictar medidas cautelares}{Juez}{CPJ 14}{\textbf{Condenas} \cmd{/congelar}, \cmd{/retener}, suspensión provisional de 7 días}
+\Acc{Suspender en flagrancia y avisar en 24 h}{Admin}{CPJ 15}{Grim alerta; LiteBans; aviso automático al Juez}
+\Acc{Celebrar audiencia (5 días)}{Juez, partes}{CPJ 16}{Sala del tribunal en el servidor o canal de voz}
+\Acc{Dictar y publicar sentencia (3 días)}{Juez}{CPJ 17}{\cmd{/sentencia <exp>}: formato fijo; manda a ejecutar penas}
+\Acc{Juicio en rebeldía}{Juez}{CPJ 18}{Continúa al vencer el plazo de contestación}
+\Acc{Procedimiento abreviado con reducción de pena}{Juez, denunciado}{CPJ 19}{\cmd{/aceptar <exp>}; la pena se reduce hasta la mitad}
+\Acc{Demanda civil y conciliación}{Partes}{CPJ 20--22}{\cmd{/demanda}; \cmd{/conciliar}; el acuerdo vale como sentencia}
+\Acc{Pedir revisión y sortear jurado}{Partes}{CPJ 23--26}{\cmd{/revision <exp>}: 3 días para pedirla, jurado de 3, 5 días para resolver}
+\Acc{Ejecutar multas y decomisos}{Tesoro, admin}{CPJ 27, 28}{\textbf{Condenas} cobra en 7 días; si no, decomiso}
+\Acc{Consultar el Registro de Sentencias}{Todos}{CPJ 29}{\cmd{/sentencias}; espejo en Discord}
+
+\Grupo{Eventos}
+\Acc{Organizar y publicar un evento oficial}{Presidente}{LCM 15, 17}{\textbf{Eventos} \cmd{/evento crear}; reserva premios en el Tesoro}
+\Acc{Proponer un evento}{Ciudadano}{LC 13}{\cmd{/evento proponer}; llega como petición al Presidente}
+\Acc{Inscribirse y participar}{Ciudadano}{LC 13}{\cmd{/evento unirse}; gratis e igual para todos}
+\Acc{Recibir premio}{Ganadores}{LCM 15}{\cmd{/evento premiar}: lo paga el \textbf{Tesoro} por la vía premios}
+\Acc{Recibir el apoyo de un evento}{Participantes}{LCM 15}{\cmd{/evento config <id> dotacion <monto>}: el Tesoro lo paga al iniciar o al unirse}
+\Acc{Eventos por temporada con reloj}{Presidente}{---}{\cmd{/evento config <id> duracion 2d}: barra con el tiempo restante y fin automático}
+\end{catalogo}
+
+% =====================================================================
+\Sec{4. Plugins existentes}
+
+\begin{center}\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{L{3.3cm} L{4.6cm} X L{1.4cm}}
+\toprule
+\textbf{Plugin} & \textbf{Para qué} & \textbf{Ajuste clave} & \textbf{26.1.2} \\ \midrule
+LuckPerms & Grupos y cargos & Permisos temporales para visitantes y suspensiones & Verificar \\
+EssentialsX & Correo, spawn, utilidades & Sin economía propia (la da Tesoro) & Sí \\
+GriefPrevention & Terrenos & 4,096 bloques² por ciudadano; caducidad desactivada (la lleva Catastro) & Sí \\
+WorldGuard + WorldEdit & Zonas, PvP, avisos & PvP denegado global; arenas solo para Duelos y Eventos & Sí \\
+Multiverse-Core & Mundo de recursos & Si la zona de explotación es mundo aparte & Verificar \\
+BlueMap o squaremap & Mapa web & Capas de zonas y terrenos & Verificar \\
+Vault o VaultUnlocked & Puente de economía & Proveedor: Tesoro & Verificar \\
+ChestShop & Puestos del mercado & Cobra en Productos vía Vault & Verificar \\
+CoreProtect & Registros y reversión & Retención mínima de 90 días & Verificar \\
+LiteBans & Suspensión y destierro & Motivo = número de expediente & Verificar \\
+Grim & Anticheat & Alertas al canal de la Administración & Verificar \\
+Paper (integrado) & Anti-xray, límites & Anti-xray modo 2; límites de entidades & Sí \\
+DiscordSRV & Chat, vínculos, canales & Hilos de \cmd{\#tribunal} y \cmd{\#diario-oficial} & Sí \\
+Skoice o SoundWave & Voz por proximidad sin mod & Discord o navegador & Verificar \\
+\bottomrule
+\end{tabularx}
+\end{center}
+Simple Voice Chat y Plasmo Voice quedan fuera porque requieren mod en el
+cliente. Los plugins de duelos y eventos existentes suelen traer apuestas,
+kits de pago o cajas aleatorias, que las leyes prohíben; por eso se proponen
+propios.
+
+% =====================================================================
+\Sec{5. Plugins propios}
+
+Nueve plugins comparten la base de datos. Tesoro es el núcleo: Catastro,
+Condenas, Gobierno y Eventos dependen de él para cobrar y pagar.
+
+\begin{center}
+\begin{tikzpicture}[x=0.88cm,
+  n/.style={draw=vino,rounded corners=2pt,fill=oro!10,font=\footnotesize\bfseries,minimum width=2.3cm,minimum height=0.75cm,align=center},
+  e/.style={draw=tinta!50,rounded corners=2pt,font=\scriptsize,minimum width=2.1cm,minimum height=0.6cm,align=center},
+  a/.style={-{Stealth[length=2mm]},draw=tinta!60}]
+  \node[n] (tes) at (0,0) {Tesoro};
+  \node[n] (reg) at (-4.6,1.6) {Registro Civil};
+  \node[n] (cat) at (-4.6,0) {Catastro};
+  \node[n] (con) at (-4.6,-1.6) {Condenas};
+  \node[n] (gob) at (4.6,1.6) {Gobierno};
+  \node[n] (eve) at (4.6,0) {Eventos};
+  \node[n] (due) at (4.6,-1.6) {Duelos};
+  \node[n] (tri) at (0,-2.6) {Tribunal};
+  \node[e] (vault) at (0,1.6) {Vault / ChestShop};
+  \node[e] (gp) at (-8.0,0.8) {GriefPrevention};
+  \node[e] (lb) at (-8.0,-1.6) {LiteBans\\CoreProtect};
+  \node[e] (wg) at (8.0,0.8) {WorldGuard};
+  \node[e] (ds) at (2.4,-3.6) {DiscordSRV};
+  \draw[a] (cat) -- (tes); \draw[a] (con) -- (tes); \draw[a] (gob) -- (tes);
+  \draw[a] (eve) -- (tes); \draw[a] (reg) -- (tes); \draw[a] (vault) -- (tes);
+  \draw[a] (tri) -- (con); \draw[a] (eve) -- (due); \draw[a] (eve) -- (gob);
+  \draw[a] (cat) -- (gp); \draw[a] (con) -- (lb); \draw[a] (gob) -- (wg); \draw[a] (eve) -- (wg);
+  \draw[a] (tri) -- (ds); \draw[a] (gob) -- (ds);
+  \draw[a] (cat) -- (reg);
+\end{tikzpicture}\par
+{\footnotesize\itshape Las flechas indican «usa a»: por ejemplo, Tribunal usa Condenas para ejecutar penas.}
+\end{center}
+
+\Sub{5.1 Registro Civil}
+Lleva el padrón: altas, visitantes, cuentas alternas, pagos, renuncias y el
+estado de cada persona (activo, suspendido, desterrado).
+\begin{comandos}
+\cmd{/ciudadano alta <jugador>} & admin & Lista blanca, grupo, registro y comprobante de pago \\ \midrule
+\cmd{/visitante <jugador>} & admin & Prueba de 7 días; vence sola \\ \midrule
+\cmd{/registro [jugador]} & todos & Alta, terrenos, cargos, sanciones \\ \midrule
+\cmd{/pagos [jugador]} & titular, admin & Historial de pagos \\ \midrule
+\cmd{/alterna solicitar|aprobar} & ciudadano, admin & Cuentas alternas autorizadas \\ \midrule
+\cmd{/vinculo crear <tipo> <nombre>} & ciudadano & Pareja, familia o compañía; invita a los demás \\ \midrule
+\cmd{/vinculo aceptar|salir|ver} & ciudadano & Se inscribe cuando todos aceptan; salir lo disuelve \\ \midrule
+\cmd{/renunciar [sucesor]} & ciudadano & Renuncia; transfiere o entrega bienes al Estado \\ \midrule
+\cmd{/info} & todos & Cuota, contenido y reglas antes de pagar \\
+\end{comandos}
+Datos: UUID, usuario, Discord (opcional), alta, pagos, cargos, estado,
+alternas y vínculos (con fecha de disolución, para el impedimento de 30 días).
+Expone \texttt{tieneConflicto(votante, participante)} para Eventos y Tribunal. Los datos de pago solo los ve la Administración y el titular (LC~9).
+
+\Sub{5.2 Catastro}
+Capa sobre GriefPrevention que aplica las reglas que este no trae: zona
+permitida, distancia de 10 bloques, límite por persona, inscripción pública,
+transferencias, arrendamientos, copropiedad, abandono y expropiación.
+\begin{comandos}
+\cmd{/catastro [jugador|aquí]} & todos & Titular, vértices, superficie, fecha \\ \midrule
+\cmd{/vecino acuerdo <jugador>} & ciudadanos & Excepción a la distancia mínima, firmada por ambos \\ \midrule
+\cmd{/chunks comprar <n>} & ciudadano & 50 Pr por chunk; amplía el límite \\ \midrule
+\cmd{/limite <jugador> <chunks>} & presidente & Ampliación por antigüedad u obras \\ \midrule
+\cmd{/terreno transferir <jugador> [precio]} & propietario & Venta, permuta o donación con depósito \\ \midrule
+\cmd{/terreno arrendar <jugador> <días> <renta>} & propietario & Permisos temporales y cobro periódico \\ \midrule
+\cmd{/terreno copropietario|votar|dividir} & copropietarios & Copropiedad por mayoría \\ \midrule
+\cmd{/ausencia <días>} & propietario & Hasta 90 días sin conteo de abandono \\ \midrule
+\cmd{/caduco conservar|adjudicar|liberar} & presidente & Destino de terrenos caducos \\ \midrule
+\cmd{/expropiar <terreno> <causa>} & presidente & Decreto, plazo de 5 días, indemnización \\
+\end{comandos}
+Tareas automáticas: aviso de abandono a 30 días, caducidad a 15 días más,
+publicación en \cmd{\#catastro} y en el mapa web.
+
+\Sub{5.3 Tesoro}
+Proveedor de economía en Vault. Saldos, libro de movimientos inmutable,
+Casa de Comercio, solicitudes, pedidos, contratos, préstamos, sociedades,
+puestos e informe mensual. No hay tope de emisión: cada emisión la aprueba el
+titular del Tesoro y queda en el registro con fecha, monto, vía y destinatario
+(LCM~17).
+\begin{comandos}
+\cmd{/saldo}, \cmd{/pagar <jugador> <monto>} & ciudadano & Consultar y transferir \\ \midrule
+\cmd{/trade <jugador>} & ciudadano & Intercambio seguro de objetos y Productos \\ \midrule
+\cmd{/precio <objeto>}, \cmd{/valuar} & todos, tesoro & Tabla Oficial y valuación especial \\ \midrule
+\cmd{/casa} & ciudadano & Comprar al Estado según existencias \\ \midrule
+\cmd{/vender <objeto> <cantidad>} & ciudadano & Solicitud de venta; el bien queda apartado \\ \midrule
+\cmd{/tesoro solicitudes} & tesoro & Aceptar todo, parte o nada; 3 días \\ \midrule
+\cmd{/pedido crear|entregar|cerrar} & tesoro, ciudadano & Pedidos públicos con cantidad máxima \\ \midrule
+\cmd{/contrato crear|depositar|cumplir} & partes & Contratos con garantía \\ \midrule
+\cmd{/cuenta crear|agregar|pagar} & ciudadanos & Cuentas de grupo (LCM 31) \\ \midrule
+\cmd{/prestamo solicitar|abonar} & ciudadano & Préstamos del Estado (LCM 33--35) \\ \midrule
+\cmd{/ahorro depositar|retirar} & ciudadano & Ahorro con interés (LCM 36) \\ \midrule
+\cmd{/tesoro emitir|cobrar|pagar|retirar} & tesoro & Emisión por vía, cobros y fondos del Tesoro \\ \midrule
+\cmd{/tesoro corregir|congelar} & tesoro & Movimiento contrario; cuentas congeladas \\ \midrule
+\cmd{/puesto solicitar|asignar|liberar} & ciudadano, presidente & Puestos del mercado y renta \\ \midrule
+\cmd{/tesoro informe [mes]} & tesoro, presidente & Informe de lo emitido por vía y lo recaudado \\ \midrule
+\cmd{/sueldo}, \cmd{/recompensa} & presidente & Sueldos y recompensas \\ \midrule
+\cmd{/casa habilitar|precio|existencias|catalogo} & tesoro & Catálogo en \texttt{tienda.yml}; precios de Tabla con aviso de 7 días \\
+\end{comandos}
+
+\Sub{5.4 Condenas}
+Ejecuta penas y medidas cautelares, siempre con número de expediente.
+\begin{comandos}
+\cmd{/decomisar <jugador> <\%>} & admin & Inventario, cofre de Ender y contenedores de sus terrenos; se aplica al conectarse \\ \midrule
+\cmd{/multa <jugador> <monto> <exp>} & juez & Cobra en 7 días; si falta saldo, decomiso \\ \midrule
+\cmd{/amonestar <jugador> <exp>} & juez & Registro público \\ \midrule
+\cmd{/trabajo <jugador> <horas> <exp>} & juez & Horas de obra pública sin pago \\ \midrule
+\cmd{/congelar <terreno>}, \cmd{/retener} & juez & Medidas cautelares \\ \midrule
+\cmd{/destituir <jugador> <exp>} & juez & Retira el cargo e inhabilita \\
+\end{comandos}
+
+\Sub{5.5 Tribunal}
+Expedientes, plazos, notificaciones, jurado y Registro de Sentencias. Abre
+un hilo por expediente en \cmd{\#tribunal} y notifica por correo del juego a
+quien no usa Discord. Comandos: \cmd{/denuncia}, \cmd{/demanda},
+\cmd{/contestar}, \cmd{/prueba}, \cmd{/recusar}, \cmd{/conciliar},
+\cmd{/aceptar}, \cmd{/expediente}, \cmd{/registros}, \cmd{/sentencia},
+\cmd{/revision}, \cmd{/sentencias}. Lleva los plazos de 48 horas, 3, 5 y 7
+días y avisa al Juez cuando uno está por vencer.
+
+\Sub{5.6 Gobierno}
+Diario Oficial, zonas, obras, peticiones, iniciativas, elecciones y
+regeneración de la zona de explotación.
+\begin{comandos}
+\cmd{/diario publicar <texto>} & autoridades & Canal y tablón del spawn \\ \midrule
+\cmd{/zona definir|permiso} & presidente & Regiones y permisos en zona pública \\ \midrule
+\cmd{/obra crear|fichar|cerrar} & presidente, ciudadano & Horas trabajadas; pago por hora \\ \midrule
+\cmd{/peticion}, \cmd{/iniciativa} & todos, ciudadano & Peticiones con respuesta e iniciativas \\ \midrule
+\cmd{/votar}, \cmd{/candidatura} & ciudadano & Elecciones y consultas \\ \midrule
+\cmd{/regenerar programar} & presidente & Aviso de 3 días y regeneración \\ \midrule
+\cmd{/reportar falla} & todos & Reporte privado; recompensa opcional \\
+\end{comandos}
+
+\Sub{5.7 Duelos}
+\cmd{/duelo <jugador>} envía un reto que vence en 60 segundos;
+\cmd{/duelo aceptar|rechazar} lo resuelve. Solo los dos duelistas pueden
+dañarse; nadie pierde inventario ni experiencia; desconectarse es rendirse;
+no hay apuestas. Expone una API para que Eventos organice torneos.
+
+% =====================================================================
+\Sec{6. Plugin de Eventos}
+
+Eventos organiza actividades oficiales (concursos, torneos, cacerías,
+carreras, ferias) con inscripción gratuita, reglas por evento y premios que
+paga el Tesoro con aprobación de su titular. Ninguna ley regula hoy los
+eventos en particular; este diseño se apoya en las vías de emisión de la Ley
+de Comercio (LCM~15 y 17) y en las prohibiciones del Código Penal.
+
+\Sub{6.1 Reglas que el plugin hace cumplir}
+\begin{fracciones}
+  \item \textbf{Inscripción gratuita e igual para todos.} No hay cuota de
+        entrada ni bolsa formada con aportaciones de jugadores, porque eso
+        sería una apuesta (CP~27) y una ventaja pagada.
+  \item \textbf{Premios solo del Tesoro.} Al publicar el evento se
+        reserva el monto de premios en el Tesoro, que debe aprobarlo su
+        titular (LCM~15 y~17).
+  \item \textbf{Sin azar en los premios.} Los ganadores salen de puntos,
+        tiempos, votos o jurado; nunca de un sorteo con premio.
+  \item \textbf{Consentimiento para el combate.} Inscribirse en un evento de
+        combate equivale a aceptar el daño dentro de la arena (CP~8); fuera
+        de ella sigue prohibido.
+  \item \textbf{Sin pérdidas.} En la arena nadie pierde inventario; si el
+        evento da equipo, se guarda y se devuelve el inventario propio.
+  \item \textbf{Publicidad.} Todo evento se publica en el Diario Oficial con
+        reglas, fechas y premios antes de abrir inscripciones.
+  \item \textbf{Jurado imparcial.} No vota, califica ni es jurado quien
+        participa, quien tiene un vínculo registrado con un participante
+        (o lo tuvo en los últimos 30 días) ni quien es de su mismo equipo
+        (LC~18). El voto así emitido se rechaza.
+\end{fracciones}
+
+\Sub{6.2 Tipos de evento}
+\begin{center}\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{L{3.2cm} X L{3.6cm}}
+\toprule
+\textbf{Tipo} & \textbf{Cómo funciona} & \textbf{Cómo se gana} \\ \midrule
+Concurso de construcción & Parcelas temporales iguales en una región; tema y tiempo límite & Votos de ciudadanos o jurado \\
+Torneo de duelos & Eliminación directa o liga usando el motor de Duelos & Último en pie o puntos \\
+Cacería de jefe & Wither o Dragón; registra daño causado por cada participante & Daño o golpe final \\
+Carrera o parkour & Salida y meta con puntos de control & Menor tiempo \\
+Búsqueda del tesoro & Pistas con coordenadas o acertijos; cofres de evento & Primero en llegar \\
+Recolección & Entregar la mayor cantidad de un recurso en un plazo & Cantidad entregada \\
+Exploración & Encontrar estructuras o biomas & Primero en registrar el hallazgo \\
+Feria o mercado & Puestos temporales gratis en el mercado & Sin ganador \\
+Ceremonia & Inauguraciones, tomas de posesión de cargos, aniversarios & Asistencia registrada \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\Sub{6.3 Ciclo de vida}
+\begin{center}
+\begin{tikzpicture}[x=1.0cm,
+  s/.style={draw=vino,rounded corners=2pt,fill=oro!10,font=\scriptsize\bfseries,minimum width=1.7cm,minimum height=0.7cm,align=center},
+  a/.style={-{Stealth[length=2mm]},draw=tinta!60}]
+  \node[s] (b) at (0,0) {Borrador};
+  \node[s] (p) at (2.0,0) {Publicado};
+  \node[s] (i) at (4.0,0) {Inscripciones};
+  \node[s] (c) at (6.0,0) {En curso};
+  \node[s] (e) at (8.0,0) {Evaluación};
+  \node[s] (r) at (10.0,0) {Premiación};
+  \node[s] (x) at (12.0,0) {Cerrado};
+  \node[s,fill=white,draw=tinta!50] (k) at (6.0,-1.4) {Cancelado};
+  \foreach \u/\v in {b/p,p/i,i/c,c/e,e/r,r/x} \draw[a] (\u) -- (\v);
+  \draw[a] (p) |- (k); \draw[a] (i) -- (k); \draw[a] (c) -- (k);
+\end{tikzpicture}\par
+{\footnotesize\itshape Al cancelar, el monto reservado se libera en el Tesoro y se devuelven inventarios guardados.}
+\end{center}
+
+\Sub{6.4 Comandos}
+\begin{comandos}
+\cmd{/evento crear <tipo> <nombre>} & presidente & Borrador con plantilla del tipo \\ \midrule
+\cmd{/evento config <campo> <valor>} & presidente & Fechas, región, cupo, reglas, criterio, premios \\ \midrule
+\cmd{/evento publicar} & presidente & Reserva premios y publica en el Diario Oficial \\ \midrule
+\cmd{/evento proponer <idea>} & ciudadano & Llega al Presidente como petición \\ \midrule
+\cmd{/evento lista}, \cmd{/evento info <id>} & todos & Calendario, reglas y premios \\ \midrule
+\cmd{/evento unirse <id>}, \cmd{/evento salir} & ciudadano & Inscripción gratuita, con cupo \\ \midrule
+\cmd{/evento iniciar|pausar|terminar} & presidente & Control del evento en vivo \\ \midrule
+\cmd{/evento ir} & inscrito & Teletransporte al evento; guarda ubicación de regreso \\ \midrule
+\cmd{/evento votar <participante>} & ciudadano & Un voto por persona; rechaza votos con conflicto (LC~18) \\ \midrule
+\cmd{/evento jurado agregar <jugador>} & presidente & Jurado sin conflicto de interés (LC~18) \\ \midrule
+\cmd{/evento puntos <jugador> <n>} & jurado & Calificación manual \\ \midrule
+\cmd{/evento descalificar <jugador> <motivo>} & presidente & Queda en el expediente del evento \\ \midrule
+\cmd{/evento resultados <id>} & todos & Tabla final \\ \midrule
+\cmd{/evento premiar} & sistema & Paga del Tesoro y publica resultados \\ \midrule
+\cmd{/evento cancelar <motivo>} & presidente & Libera la reserva y devuelve inventarios \\
+\end{comandos}
+
+\Sub{6.5 Configuración de un evento}
+\begin{center}\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{L{3.4cm} X}
+\toprule
+\textbf{Campo} & \textbf{Contenido} \\ \midrule
+Identificación & Nombre, tipo, descripción, organizador \\
+Fechas & Publicación, apertura y cierre de inscripciones, inicio, fin \\
+Lugar & Región de WorldGuard creada para el evento; punto de reunión \\
+Participantes & Cupo, mínimo para arrancar, solo ciudadanos no suspendidos \\
+Reglas de la región & PvP, conservar inventario, vuelo, objetos permitidos, construcción \\
+Equipo & Ninguno, propio o kit del evento (se guarda y devuelve el inventario) \\
+Criterio & Puntos, tiempo, votos, jurado o cantidad; regla de desempate \\
+Premios & Por lugar, en Productos y objetos de las existencias del Estado; títulos honoríficos \\
+Reserva & Monto de premios aprobado por el titular del Tesoro \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\Sub{6.6 Funcionamiento técnico}
+\begin{fracciones}
+  \item \textbf{Regiones temporales.} Al iniciar se crea o activa la región
+        con sus reglas; al cerrar se restauran las reglas normales.
+  \item \textbf{Teletransporte seguro.} \cmd{/evento ir} guarda la
+        ubicación y, si hay kit, el inventario; al salir o terminar se
+        devuelven.
+  \item \textbf{Marcador.} Barra de jefe y marcador lateral con tiempo,
+        puntos y posiciones.
+  \item \textbf{Registro.} Cada acción que da puntos queda registrada;
+        CoreProtect y Grim cubren trampas durante el evento.
+  \item \textbf{Integraciones.} Tesoro reserva y paga; Gobierno publica;
+        Duelos da el motor de combate; WorldGuard las regiones;
+        DiscordSRV los anuncios; Registro Civil valida a los inscritos.
+  \item \textbf{Reclamaciones.} Un participante puede impugnar resultados
+        ante el Juez como demanda civil dentro de 3 días; mientras tanto el
+        premio queda retenido.
+\end{fracciones}
+
+\Sub{6.7 Datos}
+Evento (configuración y estado), inscripciones, puntuaciones con fecha,
+votos, jurado, resultados, premios pagados con su movimiento del Tesoro,
+descalificaciones y reclamaciones.
+
+% =====================================================================
+\Sec{7. Orden de implementación}
+
+\begin{fracciones}
+  \item Paper 26.1.2, LuckPerms, EssentialsX, lista blanca, respaldos.
+  \item GriefPrevention, WorldGuard, mapa web; delimitar zonas.
+  \item CoreProtect, LiteBans, Grim y anti-xray.
+  \item DiscordSRV y voz por proximidad.
+  \item \textbf{Registro Civil}. Con esto el servidor puede abrir.
+  \item \textbf{Tesoro} con Vault y ChestShop.
+  \item \textbf{Catastro} y \textbf{Duelos}.
+  \item \textbf{Condenas} y \textbf{Tribunal}.
+  \item \textbf{Gobierno} y \textbf{Eventos}.
+\end{fracciones}
+
+\Sub{Pendientes por decidir}
+\begin{fracciones}
+  \item Si la zona de explotación será un mundo aparte o una región del
+        mundo principal.
+  \item Voz por Discord (Skoice) o por navegador (SoundWave).
+  \item Pago por hora de las obras públicas y sueldos de las autoridades.
+  \item Si se expide un Reglamento de Eventos como decreto, con las reglas
+        de la sección 6.1.
+  \item Si se quedan en 26.1.2 o actualizan a 26.3 y regeneran la Tabla.
+  \item Confirmar soporte para 26.1.2 de los plugins marcados «Verificar».
+\end{fracciones}
+
+\end{document}
