@@ -28,6 +28,25 @@ Ser op no basta. La consola puede todo.
 
 `/tribunal resolver <exp>` pasa a sentencia antes de que venza un plazo (por ejemplo, si ya contestaron todos). El plugin avisa al Juez 24 h antes de que venza cada plazo suyo y cuando vence.
 
+## Sala de audiencias
+
+Quien comparece queda quieto, sin inventario ni armadura, invulnerable y sin poder atacar, romper, poner ni abrir nada; solo chat y los comandos de `sala.comandos-permitidos`. Al salir recupera todo y vuelve a donde estaba. Todo se guarda en `plugins/PxBTribunal/sala/`, así que una desconexión o un reinicio no hacen perder nada.
+
+| Comando | Qué hace |
+|---|---|
+| `/tribunal sala fijar denunciante\|denunciado\|testigos` | Fija cada puesto donde estás parado (una vez) |
+| `/tribunal sala abrir <exp>` | Mete a las dos partes que estén conectadas |
+| `/tribunal sala llamar <exp> <jugador>` | Mete a un testigo, o a una parte que se conectó tarde |
+| `/tribunal sala liberar <jugador>` | Saca a uno y le devuelve sus cosas |
+| `/tribunal sala ver <exp>` | Quién está dentro |
+| `/tribunal sala cerrar <exp>` | Saca a todos; `/tribunal cerrar <exp>` también la cierra |
+
+El Juez no entra a la sala: conserva sus cosas y puede moverse.
+
+## Escritos formales
+
+Las partes pueden presentar escritos largos con imágenes usando la Biblioteca: escriben en GitHub o en un gist, lo importan con `/doc importar`, lo comparten con el Juez y lo agregan con `/prueba <exp> Escrito formal doc:<id>`. En `/expediente`, los enlaces `https://` y `doc:<id>` se abren con clic. Plantilla: `ejemplos/demanda-formal.md`.
+
 ## Redactar sentencia
 
 `/sentencia <exp>` muestra el borrador con botones. Campos:

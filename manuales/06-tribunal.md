@@ -10,6 +10,18 @@ El Juez del Estado resuelve los delitos del Código Penal y los pleitos civiles 
 
 El Juez tiene 48 horas para admitir o desechar la denuncia.
 
+## Escrito formal con imágenes
+
+El chat del juego no muestra imágenes, así que una demanda o denuncia formal se arma así:
+
+1. **Sube tus pruebas** (capturas o videos) a un lugar con enlace: el canal #tribunal del Discord, Imgur, YouTube o tu GitHub.
+2. **Escribe el escrito** en Markdown o LaTeX con hechos numerados, pruebas, fundamento y lo que pides. En el repositorio oficial hay una plantilla: `ejemplos/demanda-formal.md`. Súbelo a GitHub o a un gist secreto.
+3. **Presenta** la denuncia o demanda corta en el juego con **/denuncia** o **/demanda**; te da un número de expediente.
+4. **Importa el escrito** con **/doc importar <enlace>** y compártelo con el Juez y con la otra parte: **/doc compartir <id> <jugador>**.
+5. **Agrégalo al expediente**: **/prueba <expediente> Escrito formal doc:<id>**, y cada imagen o video con **/prueba <expediente> <enlace>**.
+
+En **/expediente** los enlaces y los `doc:` se pueden abrir con un clic, y en #tribunal del Discord las imágenes se ven directamente. Dentro del libro, las imágenes aparecen como "[imagen]"; el botón **Ver la fuente** al final abre el escrito completo con imágenes en GitHub.
+
 ## Si te denuncian
 
 Te llega un aviso (en el juego y en #tribunal del Discord). Tienes **3 días** para:
@@ -26,6 +38,17 @@ Si no contestas, el juicio sigue sin ti.
 - **/demanda <jugador> <qué reclamas>** para contratos incumplidos, límites de terreno o daños.
 - Primero hay **conciliación**: cualquiera propone un acuerdo con **/conciliar <expediente> <propuesta>** y la otra parte lo acepta con **/aceptar <expediente>**. El acuerdo vale como sentencia.
 - Si no hay acuerdo, sigue un juicio igual al penal, pero sin penas: solo se ordena cumplir, restituir o pagar.
+
+## La audiencia
+
+Si alguien la pide, el Juez cita a audiencia en el servidor o en un canal de voz. Dentro del servidor, al entrar a la **sala de audiencias**:
+
+- Se guarda todo tu inventario, armadura, cofre en mano, experiencia y efectos, y quedas **sin nada**.
+- Quedas **quieto** en tu lugar (puedes mirar alrededor), **invulnerable** y **sin poder atacar**, romper, poner o usar nada.
+- Solo puedes hablar en el chat y usar /contestar, /prueba, /aceptar, /expediente y los mensajes privados.
+- Al terminar recuperas **exactamente** lo que tenías y regresas a donde estabas. Si te desconectas o se reinicia el servidor, no pierdes nada: se te devuelve al entrar.
+
+El orden es: habla el denunciante, luego el denunciado, se revisan pruebas y testigos, alegatos finales y el Juez cierra.
 
 ## Sentencia y penas
 
