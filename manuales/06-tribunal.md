@@ -88,18 +88,27 @@ Si el Juez tiene interés en tu asunto o un vínculo con la otra parte: **/recus
 
 Pelear con otro jugador solo está permitido en un duelo aceptado (Código Penal, arts. 14 y 15). Fuera de eso, dañar a otro es lesiones u homicidio.
 
+**Dos modos:**
+
+- **Normal:** cada quien pelea con lo que trae. Al morir nadie pierde sus cosas ni su experiencia. Dura máximo 10 minutos.
+- **Igualado:** se guarda todo lo tuyo (inventario, armadura, vida, hambre, experiencia, efectos y el lugar donde estabas) y los dos reciben el mismo equipo: armadura de oro, espada de hierro, arco con 16 flechas, 2 manzanas doradas y 10 zanahorias doradas. Dura máximo 3 minutos. Al terminar regresas exactamente como estabas, así que no sirve para curarse ni quitarse el hambre. Durante el duelo no puedes tirar, recoger ni guardar cosas.
+
+**Apuesta (opcional, en los dos modos):** al retar puedes poner una cantidad de Productos. Al empezar, el Tesoro cobra esa cantidad a cada uno y la guarda; el que gana se lleva lo de los dos. Si nadie gana (se da por terminado o se acaba el tiempo), se devuelve a cada uno. Es el "pacto registrado antes del combate" del art. 15. Máximo 500 Pr.
+
 | Comando | Qué hace |
 |---|---|
-| `/duelo <jugador>` | Retar (tienen que estar a menos de 50 bloques) |
+| `/duelo <jugador>` | Duelo normal sin apuesta |
+| `/duelo <jugador> igualado` | Duelo igualado sin apuesta |
+| `/duelo <jugador> normal 50` | Duelo normal con apuesta de 50 Pr cada uno |
+| `/duelo <jugador> igualado 50` | Duelo igualado con apuesta |
 | `/duelo aceptar` / `/duelo rechazar` | Responder al reto (60 segundos) |
-| `/duelo rendirse` | Rendirte: pierdes el duelo |
-| `/duelo terminar` | Darlo por terminado, sin ganador |
+| `/duelo rendirse` | Rendirte: pierdes el duelo (y la apuesta) |
+| `/duelo terminar` | Darlo por terminado, sin ganador (se devuelve la apuesta) |
 | `/duelo registro [jugador]` | Ver los últimos duelos |
 
-- Hay una cuenta regresiva de 3 segundos antes de empezar.
-- **Nadie pierde sus cosas ni su experiencia** si muere en el duelo.
+- Tienen que estar a menos de 50 bloques y en modo supervivencia.
+- Hay una cuenta regresiva de 3 segundos.
 - **Salirse del servidor es rendirse.**
 - Nadie de fuera puede pegarle a los duelistas, y ellos no pueden pegarle a nadie más.
-- Termina con la muerte, la rendición, cuando cualquiera lo da por terminado o a los 10 minutos. Todo daño después ya no es duelo.
-- No se puede apostar sobre el resultado.
-- Cada duelo queda registrado con número, hora y lugar: sirve de prueba ante el Tribunal.
+- Termina con la muerte, la rendición, cuando cualquiera lo da por terminado o al acabarse el tiempo. Todo daño después ya no es duelo.
+- Cada duelo queda registrado con número, modo, apuesta, hora y lugar: sirve de prueba ante el Tribunal.

@@ -99,14 +99,27 @@ Al dictar, el plugin revisa que cada pena quepa en la clase del delito (CP 11, m
 
 ## Duelos (CP 14 y 15)
 
-Los ciudadanos usan `/duelo <jugador>`, `aceptar`, `rechazar`, `rendirse`, `terminar` y `registro`. El plugin:
+Los ciudadanos usan `/duelo <jugador> [normal|igualado] [Pr]`, `aceptar`, `rechazar`, `rendirse`, `terminar` y `registro`. El plugin:
 
-- quita la pérdida de cosas y experiencia al morir en duelo;
-- cuenta la desconexión como rendición;
-- impide que terceros se metan;
-- guarda cada duelo (número, jugadores, hora, lugar y resultado). Para revisar un caso: `/duelo registro <jugador>`.
+- en **normal**, quita la pérdida de cosas y experiencia al morir;
+- en **igualado**, guarda todo en `plugins/PxBTribunal/duelos/<uuid>.yml`, da el equipo del config y al terminar devuelve todo (también si alguien se desconecta o el servidor se reinicia: se le devuelve al entrar);
+- con **apuesta**, cobra con `tesoro cobrar` a los dos al empezar y paga con `tesoro pagar` al ganador (o devuelve si no hay ganador). Si algún pago falla, lo dice en el chat y en la consola para pagarlo a mano;
+- cuenta la desconexión como rendición e impide que terceros se metan;
+- guarda cada duelo (número, jugadores, modo, apuesta, hora, lugar y resultado): `/duelo registro <jugador>`.
 
-En `config.yml`, sección `duelos`: distancia para retar (50), segundos para aceptar (60), minutos máximos (10), radio para anunciar el resultado (64) y mundos bloqueados. **`pvp-solo-en-duelo: true`** impide cualquier daño entre jugadores fuera de un duelo; déjalo en `false` si algún evento usa PvP. Los duelos necesitan `pvp=true` en `server.properties`.
+En `config.yml`, sección `duelos`:
+
+| Clave | Qué es | Valor |
+|---|---|---|
+| `distancia-maxima` | Bloques entre los dos para retar | 50 |
+| `segundos-para-aceptar` | Tiempo para aceptar | 60 |
+| `normal.minutos`, `igualado.minutos` | Duración máxima | 10 y 3 |
+| `igualado.equipo` | Lista "MATERIAL cantidad"; las piezas de armadura se ponen solas | oro, espada de hierro, arco, 16 flechas, 2 manzanas y 10 zanahorias doradas |
+| `apuesta-maxima` | Tope de apuesta por persona (Pr) | 500 |
+| `mundos-bloqueados` | Mundos sin duelos (por ejemplo, el de eventos) | ninguno |
+| `pvp-solo-en-duelo` | `true` impide cualquier daño entre jugadores fuera de un duelo; déjalo en `false` si algún evento usa PvP | false |
+
+Los duelos necesitan `pvp=true` en `server.properties`.
 
 ## Discord
 
