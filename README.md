@@ -6,6 +6,7 @@ Repositorio oficial del Estado de Producto por Bloques (servidor de Minecraft).
 | --- | --- |
 | `leyes/` | Leyes vigentes en LaTeX (Decretos 001 a 006), especificación técnica DT-001 y compendio en PDF |
 | `administracion/` | Manuales para quien administra el servidor (no aparecen en el juego) |
+| `tutoriales/` | Tutoriales cortos por tema (`/tutorial comercio`, `/tutorial duelos`…); aparecen en `/biblioteca` › Guía y tutoriales |
 | `guia/` | **Guía del servidor**: un solo libro con todos los tutoriales; aparece como oficial en `/biblioteca` |
 | `manuales/` | Manuales de consulta por tema (referencia en GitHub; ya no aparecen en el juego) |
 | `biblioteca/` | Obras públicas que el plugin PxB Biblioteca carga dentro del servidor |
