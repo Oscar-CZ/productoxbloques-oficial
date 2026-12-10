@@ -17,14 +17,18 @@ Ser op no basta. La consola puede todo.
 
 | Estado | Qué pasa | Plazo | Siguiente paso |
 |---|---|---|---|
-| Presentado | Llegó la denuncia o demanda | 48 h (Juez) | `/tribunal admitir` o `desechar` |
-| Conciliación (civil) | Las partes proponen acuerdo | 5 días | `/aceptar` de una parte, o `/tribunal conciliacion <exp>` si no hubo acuerdo |
+| Presentado | Llegó la denuncia o demanda | 48 h (Juez) | `/tribunal admitir`, `desechar` o, en delitos leves, `conciliar` |
+| Conciliación | Las partes proponen acuerdo | 5 días | `/aceptar` de una parte, o `/tribunal conciliacion <exp>` si no hubo acuerdo (civil: sigue a contestar; penal: vuelve a presentado para que admitas o deseches) |
 | Plazo para contestar | El denunciado contesta y ofrece pruebas | 3 días | Pasa solo a audiencia (si alguien la pidió) o a sentencia |
 | Audiencia | El Juez la cita y la celebra | 5 días | `/tribunal audiencia <exp> <cuándo y dónde>` y luego `/tribunal cerrar <exp>` |
 | En espera de sentencia | El Juez redacta | 3 días (48 h abreviado) | `/sentencia <exp>` |
 | Plazo de revisión | Las partes pueden pedir jurado | 3 días | Si nadie la pide, queda firme y se ejecuta |
 | En revisión | El jurado vota | 5 días | Confirmar, modificar o revocar |
 | Firme | Se ejecutan las penas | hasta 7 días para pagar | Registro de Sentencias |
+
+**Desechar rápido por el art. 43:** `/tribunal desechar <exp> art43` escribe la razón completa ("Los hechos se fundan únicamente en supuestos que no constituyen delito…").
+
+**Conciliación penal (CPJ 12):** `/tribunal conciliar <exp>` cita a las partes antes de admitir una denuncia por delito leve. Si una acepta la propuesta de la otra, el expediente se cierra con un acuerdo y sin sanción.
 
 `/tribunal resolver <exp>` pasa a sentencia antes de que venza un plazo (por ejemplo, si ya contestaron todos). El plugin avisa al Juez 24 h antes de que venza cada plazo suyo y cuando vence.
 
@@ -56,8 +60,8 @@ Las partes pueden presentar escritos largos con imágenes usando la Biblioteca: 
 | `/sentencia <exp> hechos <texto>` | Relación breve de los hechos |
 | `/sentencia <exp> pruebas <texto>` | Valoración de las pruebas |
 | `/sentencia <exp> fundamento <artículos>` | Artículos aplicables |
-| `/sentencia <exp> condenar <leve\|grave\|muy_grave>` o `absolver` | Resolución (penal) |
-| `/sentencia <exp> pena <tipo> [valor]` | `amonestacion`, `multa <Pr>`, `decomiso <%>`, `trabajo <horas>`, `suspension <días>`, `destierro`, `destitucion` |
+| `/sentencia <exp> condenar <falta\|leve\|grave\|muy_grave>` o `absolver` | Resolución (penal). `falta` = falta general del CP 42: solo amonestación, sin reincidencia y sin revisión |
+| `/sentencia <exp> pena <tipo> [valor]` | `amonestacion`, `multa <Pr>`, `decomiso <%>`, `trabajo <horas>`, `suspension <días>`, `destierro`, `destitucion`, `disculpa` (disculpa pública, CP 48; la marcas con `/tribunal cumplida <n>`) |
 | `/sentencia <exp> quitar <n>` | Quita la pena número n |
 | `/sentencia <exp> orden <texto>` | Lo que se ordena (civil) |
 | `/sentencia <exp> reparacion <Pr\|0> [cómo]` | Reparación del daño a favor del denunciante o demandante |
@@ -92,6 +96,17 @@ Al dictar, el plugin revisa que cada pena quepa en la clase del delito (CP 11, m
 ## Otros comandos del Juez
 
 `denunciado <exp> <jugador>` (identificar al responsable de una denuncia contra desconocido), `notificar <exp> <texto>`, `excusarse <exp>`, `recusacion <exp> procede|improcede`, `suplente <exp> <jugador>`, `cautelares <exp>`, `recargar`.
+
+## Duelos (CP 14 y 15)
+
+Los ciudadanos usan `/duelo <jugador>`, `aceptar`, `rechazar`, `rendirse`, `terminar` y `registro`. El plugin:
+
+- quita la pérdida de cosas y experiencia al morir en duelo;
+- cuenta la desconexión como rendición;
+- impide que terceros se metan;
+- guarda cada duelo (número, jugadores, hora, lugar y resultado). Para revisar un caso: `/duelo registro <jugador>`.
+
+En `config.yml`, sección `duelos`: distancia para retar (50), segundos para aceptar (60), minutos máximos (10), radio para anunciar el resultado (64) y mundos bloqueados. **`pvp-solo-en-duelo: true`** impide cualquier daño entre jugadores fuera de un duelo; déjalo en `false` si algún evento usa PvP. Los duelos necesitan `pvp=true` en `server.properties`.
 
 ## Discord
 

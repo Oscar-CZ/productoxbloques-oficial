@@ -10,6 +10,14 @@ El Juez del Estado resuelve los delitos del Código Penal y los pleitos civiles 
 
 El Juez tiene 48 horas para admitir o desechar la denuncia.
 
+**Qué no es delito (Código Penal, art. 43).** Que alguien te caiga mal, una opinión o crítica dicha con respeto, que alguien no quiera jugar, comerciar o convivir contigo, la competencia leal y las bromas que todos aceptaron. Una denuncia que solo se base en eso se desecha.
+
+**Conciliación en delitos leves (CPJ art. 12).** Antes de admitir una denuncia por un delito leve, el Juez puede citarlos a conciliación. Cualquiera propone un acuerdo con **/conciliar <expediente> <propuesta>** y el otro lo acepta con **/aceptar <expediente>**. Si aceptan, el caso se cierra sin sanción.
+
+**Faltas a la convivencia (CP arts. 40 a 42).** La falta de respeto y las molestias (bloquear caminos, seguir a alguien para incomodarlo, arrojarle cosas, bromas que no aceptó) son delitos leves. Cualquier otra molestia menor que la ley no describa solo se castiga con amonestación.
+
+**Condescendencia por razón de género o _mansplaining_ (CP arts. 44 a 48).** Explicarle a alguien, por su género, algo que no preguntó y que ya sabe; interrumpirla para volver a explicar lo que dijo; quedarse con sus ideas; descalificar su capacidad o seguir explicando después de que pidió que pararas. Es leve, y grave si se repite tras una amonestación, si va con burlas en público o si lo hace una autoridad. El Juez puede ordenar una disculpa pública.
+
 ## Escrito formal con imágenes
 
 El chat del juego no muestra imágenes, así que una demanda o denuncia formal se arma así:
@@ -75,3 +83,23 @@ Si la sentencia es por delito grave o muy grave, impone destierro, o es civil de
 ## Recusar al Juez
 
 Si el Juez tiene interés en tu asunto o un vínculo con la otra parte: **/recusar <expediente> <motivo>**. Si procede, se sortea un juez suplente.
+
+## Duelos
+
+Pelear con otro jugador solo está permitido en un duelo aceptado (Código Penal, arts. 14 y 15). Fuera de eso, dañar a otro es lesiones u homicidio.
+
+| Comando | Qué hace |
+|---|---|
+| `/duelo <jugador>` | Retar (tienen que estar a menos de 50 bloques) |
+| `/duelo aceptar` / `/duelo rechazar` | Responder al reto (60 segundos) |
+| `/duelo rendirse` | Rendirte: pierdes el duelo |
+| `/duelo terminar` | Darlo por terminado, sin ganador |
+| `/duelo registro [jugador]` | Ver los últimos duelos |
+
+- Hay una cuenta regresiva de 3 segundos antes de empezar.
+- **Nadie pierde sus cosas ni su experiencia** si muere en el duelo.
+- **Salirse del servidor es rendirse.**
+- Nadie de fuera puede pegarle a los duelistas, y ellos no pueden pegarle a nadie más.
+- Termina con la muerte, la rendición, cuando cualquiera lo da por terminado o a los 10 minutos. Todo daño después ya no es duelo.
+- No se puede apostar sobre el resultado.
+- Cada duelo queda registrado con número, hora y lugar: sirve de prueba ante el Tribunal.
