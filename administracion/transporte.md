@@ -39,12 +39,12 @@ Como administrador puedes montar y abrir cualquier montura registrada (para revi
 | `registro.cupo-inicial`, `registro.cupo-maximo` | 3 y 6 |
 | `registro.tipos` | Animales que se pueden registrar |
 | `registro.placa-siempre-visible` | `true` = nombre y placa siempre a la vista |
-| `cuerno.espera-segundos`, `cuerno.segundos-sin-dano` | 120 y 10 |
+| `cuerno.espera-segundos` | 120 (no se puede llamar cayendo ni en duelo) |
 | `cuerno.mundos-bloqueados` | Mundos donde el cuerno no funciona (por ejemplo una arena) |
 | `niveles.distancias` | Bloques para cada nivel (10 niveles) |
-| `niveles.velocidad-por-nivel`, `niveles.corazones-por-nivel` | 2 % y 1 corazón |
-| `tope-velocidad-extra` | Tope de nivel + mejoras (35 %) |
-| `mejoras.<mejora>` | Máximo, efecto, XP, material, cantidad y precio de cada mejora |
+| `niveles.velocidad` / `niveles.corazones` | Lo que da cada nivel, del 1 al 10 |
+| `tope-velocidad-extra` | Tope de nivel + mejoras (120 %) |
+| `mejoras.<mejora>` | Máximo, efecto, XP, materiales, precio y, en las legendarias, `nivel-minimo` (más `protege-jinete`, `radio-seguir`, `recarga-segundos`, `vida-al-volver` según la mejora) |
 | `minecarts.bloques-por-segundo` | 16 (normal 8); `solo-ciudadanos: true` para lista blanca |
 | `botes.activo`, `botes.bloques-por-segundo` | Velocidad en agua; apágalo si se ve a tirones |
 

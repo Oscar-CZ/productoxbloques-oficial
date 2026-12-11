@@ -463,23 +463,41 @@ Mientras no pagues, ya tiene placa y candado, pero **el cuerno no la llama**.
 
 Funciona aunque esté lejos, en zona sin cargar o en **otro mundo** (Nether, End o normal).
 
-**No funciona si:** no está pagado · pasaron menos de **2 min** desde la última llamada · te hicieron daño en los últimos **10 s** · estás en la sala de audiencias o en un evento cerrado · alguien va montado en ella.
+**No funciona si:** no está pagado · pasaron menos de **2 min** desde la última llamada · vas cayendo o planeando con élitros · estás en un duelo · estás en la sala de audiencias o en un evento cerrado · alguien va montado en ella.
 
 Si pierdes el cuerno, liga otro: el anterior deja de servir. Un cuerno robado no le sirve a nadie.
 
 ### Lección 3 · Niveles y herrero
 
-**Niveles:** cada bloque que recorres montado le da experiencia. Cada nivel: **+2 % de velocidad y +1 corazón**, hasta el **nivel 10** (50,000 bloques). Su barra: `/montura info`
+**Niveles:** cada bloque que recorres montado le da experiencia. Su barra: `/montura info`
+
+- Nivel 2 (1,000 bloques) → +5 % de velocidad, +1 corazón
+- Nivel 3 (2,500) → +10 %, +2
+- Nivel 4 (5,000) → +17 %, +3
+- Nivel 5 (10,000) → +25 %, +4
+- Nivel 6 (16,000) → +35 %, +5
+- Nivel 7 (23,000) → +47 %, +6
+- Nivel 8 (31,000) → +60 %, +7
+- Nivel 9 (40,000) → +78 %, +8
+- Nivel 10 (50,000) → **+100 %**, +10 corazones
 
 **Herrero:** con una armadura de caballo (o arnés) en la mano, `/montura herrero`. En verde lo que tienes, en rojo lo que falta.
 
 - **Velocidad I–III** → +5 % (caballo y ghast) · 5 XP + 16 azúcar + 20 Pr
 - **Protección I–IV** → −10 % de daño (caballo y ghast) · 5 XP + 4 hierro + 15 Pr
 - **Salto I–II** → un bloque más (caballo) · 5 XP + 8 bloques de slime + 20 Pr
-- **Pluma I** → sin daño por caída (caballo) · 8 XP + 16 plumas + 25 Pr
+- **Pluma** → sin daño por caída (caballo) · 8 XP + 16 plumas + 25 Pr
 - **Vigor I–III** → +2 corazones (ghast) · 5 XP + 2 lágrimas de ghast + 30 Pr
 
-La mejora vive en la armadura: si se la pones a otro animal, se va con ella. Tope de velocidad extra: +35 %.
+**Mejoras legendarias:** se ponen una sola vez y piden una montura tuya de cierto nivel (cuenta la que montas o la de mayor nivel que tengas).
+
+- **Respiración** (nivel 4) → no se ahoga bajo el agua (caballo) · 15 XP + 1 corazón del mar + 4 caparazones de nautilo + 80 Pr
+- **Ignífugo** (nivel 5) → ni ella ni tú reciben daño de fuego o lava · 20 XP + 2 chatarra de netherita + 16 crema de magma + 100 Pr
+- **Blindaje** (nivel 6) → inmune a explosiones: creepers, TNT, ghasts · 25 XP + 1 cabeza de creeper + 8 obsidiana + 150 Pr
+- **Lealtad** (nivel 7) → si te bajan, no se aleja: se queda o te sigue · 30 XP + 1 estrella del Nether + 200 Pr
+- **Retorno** (nivel 8) → si cae al vacío o la iban a matar, vuelve contigo al último lugar seguro, con poca vida; se recarga en 10 min y no funciona en duelos, juicios ni arenas · 30 XP + 8 fragmentos de eco + 1 brújula de recuperación + 250 Pr
+
+La mejora vive en la armadura: si se la pones a otro animal, se va con ella. Tope de velocidad extra (nivel + mejoras): +120 %.
 
 ### Lección 4 · Prestar, vender y dar de baja
 
@@ -493,7 +511,7 @@ La mejora vive en la armadura: si se la pones a otro animal, se va con ella. Top
 
 ### Minecarts y botes
 
-- **Minecart con jugador** → el doble de rápido (16 bloques/s). Los de granjas van normal. Haz curvas amplias.
+- **Minecart con jugador** → el doble de rápido (16 bloques/s). Los de granjas van normal. Frena solo antes de curvas y subidas.
 - **Bote con jugador en agua** → un poco más rápido. En hielo, igual que siempre.
 
 ### Errores comunes

@@ -34,7 +34,8 @@ Funciona aunque la montura esté lejos, en una zona sin cargar o en otro mundo (
 
 - el registro no está pagado;
 - pasaron menos de **2 minutos** desde tu última llamada;
-- recibiste daño en los últimos **10 segundos** (no sirve para huir de una pelea);
+- vas cayendo o planeando con élitros;
+- estás en un duelo;
 - estás en la sala de audiencias del Tribunal o dentro de un evento cerrado;
 - alguien va montado en ella.
 
@@ -42,7 +43,22 @@ Si pierdes el cuerno, liga uno nuevo: el anterior deja de funcionar. Un cuerno r
 
 ## Niveles
 
-Tu montura registrada gana experiencia con cada bloque que recorre contigo encima. Sube hasta el **nivel 10** (50,000 bloques). Cada nivel da **+2 % de velocidad** y **+1 corazón**. En el nivel 10: +18 % de velocidad y +9 corazones. El nivel se queda en el animal aunque cambie de dueño.
+Tu montura registrada gana experiencia con cada bloque que recorre contigo encima. Sube hasta el **nivel 10** (50,000 bloques):
+
+| Nivel | Bloques recorridos | Velocidad extra | Vida extra |
+|---|---|---|---|
+| 1 | 0 | — | — |
+| 2 | 1,000 | +5 % | +1 corazón |
+| 3 | 2,500 | +10 % | +2 corazones |
+| 4 | 5,000 | +17 % | +3 corazones |
+| 5 | 10,000 | +25 % | +4 corazones |
+| 6 | 16,000 | +35 % | +5 corazones |
+| 7 | 23,000 | +47 % | +6 corazones |
+| 8 | 31,000 | +60 % | +7 corazones |
+| 9 | 40,000 | +78 % | +8 corazones |
+| 10 | 50,000 | **+100 %** | +10 corazones |
+
+ El nivel se queda en el animal aunque cambie de dueño.
 
 Solo cuenta la distancia real montado; los teletransportes y el cuerno no cuentan.
 
@@ -55,10 +71,22 @@ Ten en la mano una **armadura de caballo** o un **arnés de ghast feliz** y escr
 | Velocidad | I a III | +5 % de velocidad por nivel | Caballo y ghast | 5 XP + 16 azúcar + 20 Pr |
 | Protección | I a IV | −10 % de daño por nivel | Caballo y ghast | 5 XP + 4 lingotes de hierro + 15 Pr |
 | Salto | I a II | Salta como un bloque más alto por nivel | Caballo | 5 XP + 8 bloques de slime + 20 Pr |
-| Pluma | I | Sin daño por caída (animal y jinete) | Caballo | 8 XP + 16 plumas + 25 Pr |
+| Pluma | Única | Sin daño por caída (animal y jinete) | Caballo | 8 XP + 16 plumas + 25 Pr |
 | Vigor | I a III | +2 corazones por nivel | Ghast | 5 XP + 2 lágrimas de ghast + 30 Pr |
 
-La mejora vive en la armadura: si se la pones a otro animal, la mejora se va con ella. La velocidad extra total (nivel + mejoras) tiene un tope de +35 %.
+### Mejoras legendarias
+
+Se ponen una sola vez y piden tener una montura registrada tuya de cierto nivel (cuenta la que estás montando o, si no, la de mayor nivel que tengas).
+
+| Mejora | Nivel mínimo | Efecto | Para | Costo |
+|---|---|---|---|---|
+| Respiración | 4 | No se ahoga bajo el agua | Caballo | 15 XP + 1 corazón del mar + 4 caparazones de nautilo + 80 Pr |
+| Ignífugo | 5 | Ni la montura ni el jinete reciben daño de fuego o lava | Caballo y ghast | 20 XP + 2 chatarra de netherita + 16 crema de magma + 100 Pr |
+| Blindaje | 6 | La montura es inmune a explosiones (creepers, TNT, ghasts) | Caballo y ghast | 25 XP + 1 cabeza de creeper + 8 obsidiana + 150 Pr |
+| Lealtad | 7 | Si te bajan, no se aleja: se queda donde la dejaste o te sigue si estás a menos de 20 bloques | Caballo y ghast | 30 XP + 1 estrella del Nether + 200 Pr |
+| Retorno | 8 | Si cae al vacío o recibe un golpe que la mataría, vuelve contigo al último lugar seguro con poca vida. Se recarga en 10 minutos y no funciona en duelos, juicios ni arenas | Caballo y ghast | 30 XP + 8 fragmentos de eco + 1 brújula de recuperación + 250 Pr |
+
+La mejora vive en la armadura: si se la pones a otro animal, la mejora se va con ella. La velocidad extra total (nivel + mejoras) tiene un tope de +120 %.
 
 ## Vender o regalar
 
@@ -70,7 +98,7 @@ La mejora vive en la armadura: si se la pones a otro animal, la mejora se va con
 
 ## Minecarts y botes
 
-- Un **minecart con un jugador adentro** va al doble de rápido (16 bloques por segundo). Los minecarts sin jugador (granjas, cofres, tolvas) no cambian. A esa velocidad se salen en curvas cerradas: construye las vías rápidas con curvas amplias.
+- Un **minecart con un jugador adentro** va al doble de rápido (16 bloques por segundo). Los minecarts sin jugador (granjas, cofres, tolvas) no cambian. Antes de una curva o una subida frenan solos a la velocidad normal para no salirse, y en la recta vuelven a acelerar.
 - Los **botes con jugador en agua** van un poco más rápido. En hielo no cambian.
 
 ## Todos los comandos
