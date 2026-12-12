@@ -132,6 +132,31 @@
 % Nota: los artículos 1 a 9 se escriben con ordinal (1o.), como en la
 % legislación mexicana.
 
+% --- Para reformas (ver reformas/README.md) ---
+% Articulo intercalado sin renumerar: \ArtBis{7 Bis}
+\newcommand{\ArtBis}[1]{\par\vspace{0.35em}\textbf{Artículo~#1.}\enspace}
+% Articulo derogado (conserva su numero): \Art \Derogado{2}{15 de enero de 2027}
+\newcommand{\Derogado}[2]{{\itshape Se deroga.}\enspace\Nota{Derogado por la Reforma núm.~#1, publicada el #2.}}
+% Nota al pie del texto reformado o adicionado: \Nota{Reformado por la Reforma núm.~2, publicada el ...}
+\newcommand{\Nota}[1]{{\par\hfill\scriptsize\itshape\color{tinta!65}[#1]\par}}
+% Encabezado de un decreto de reforma (en lugar de \Ley): \Decreto{título}{título corto}{núm. de decreto}
+\newcommand{\Decreto}[3]{%
+  \renewcommand{\TituloCorto}{#2}%
+  \thispagestyle{portada}%
+  \begin{center}
+    \Emblema[1.25]\par\vspace{0.7em}
+    {\large\scshape\color{vino} Estado de \Estado}\par\vspace{0.2em}
+    {\small\scshape Diario Oficial \;·\; \AnoEstado \;·\; Decreto núm.~#3}\par
+    \vspace{0.4em}{\color{oro}\rule{0.55\linewidth}{0.6pt}}\par\vspace{1.0em}
+    {\LARGE\bfseries #1}\par\vspace{0.8em}
+    {\small\itshape Publicado en el Diario Oficial el \FechaPub}\par
+    \vspace{0.4em}{\color{oro}\rule{0.55\linewidth}{0.6pt}}\par
+  \end{center}
+  \vspace{0.6em}
+  {\small Al margen, el emblema del Estado. \Autoridad, ha tenido a bien
+  expedir el siguiente}\par
+  \begin{center}\textbf{\scshape Decreto}\end{center}}
+
 % Fracciones (I., II., III.) e incisos (a), b), c))
 \newlist{fracciones}{enumerate}{1}
 \setlist[fracciones]{label=\Roman*.,leftmargin=2.6em,labelsep=0.6em,
