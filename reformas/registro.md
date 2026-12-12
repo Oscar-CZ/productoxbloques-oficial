@@ -2,14 +2,14 @@
 
 ## Por hacer
 
-- Código de Procedimientos: acumulación de expedientes y sumarse a un caso
-  (el Tribunal 0.3.0 ya lo hace). Borrador: `borradores/reforma-02-acumulacion.tex`.
+- Código de Procedimientos: acumulación de expedientes y denuncias/demandas
+  colectivas a las que otros afectados se suman (el Tribunal 0.3.0 ya lo hace). Borrador: `borradores/reforma-02-acumulacion.tex`.
 
 ## En borrador
 
 | Núm. | Tema | Leyes | Borrador |
 |---|---|---|---|
-| 2 | Acumulación de expedientes y coactores | CPJ: adiciona art. 7 Bis | `borradores/reforma-02-acumulacion.tex` |
+| 2 | Acumulación de expedientes, denuncias y demandas colectivas | CPJ: adiciona art. 7 Bis | `borradores/reforma-02-acumulacion.tex` |
 
 ## Publicadas
 
