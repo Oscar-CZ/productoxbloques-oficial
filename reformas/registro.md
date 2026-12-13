@@ -2,14 +2,13 @@
 
 ## Por hacer
 
-- Código de Procedimientos: acumulación de expedientes y denuncias/demandas
-  colectivas a las que otros afectados se suman (el Tribunal 0.3.0 ya lo hace). Borrador: `borradores/reforma-02-acumulacion.tex`.
+- (nada por ahora)
 
 ## En borrador
 
 | Núm. | Tema | Leyes | Borrador |
 |---|---|---|---|
-| 2 | Acumulación de expedientes, denuncias y demandas colectivas | CPJ: adiciona art. 7 Bis | `borradores/reforma-02-acumulacion.tex` |
+| 2 | Excusa del Juez opcional; acumulación de expedientes y demandas colectivas | CPJ: reforma art. 2o; adiciona art. 7 Bis | `borradores/reforma-02.tex` |
 
 ## Publicadas
 
