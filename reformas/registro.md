@@ -15,4 +15,4 @@
 
 | Núm. | Decreto | Publicada | Qué cambió |
 |---|---|---|---|
-| 1 | Incluida en el texto original (dic. 2026) | Con las leyes | CP: reforma arts. 14 y 15 (duelo); adiciona arts. 40 a 48 (faltas a la convivencia, mansplaining). CPJ: adiciona párrafo al art. 12 y una causa para desechar |
+| 1 | Incluida en el texto original, firmado el 12/12/2026 | Con las leyes | CP: reforma arts. 14 y 15 (duelo); adiciona arts. 40 a 48 (faltas a la convivencia, mansplaining). CPJ: adiciona párrafo al art. 12 y una causa para desechar |

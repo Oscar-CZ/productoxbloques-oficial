@@ -4,7 +4,8 @@ Repositorio oficial del Estado de Producto por Bloques (servidor de Minecraft).
 
 | Carpeta | Contenido |
 | --- | --- |
-| `leyes/` | Leyes vigentes en LaTeX (Decretos 001 a 006), especificación técnica DT-001 y compendio en PDF |
+| `leyes/` | Leyes vigentes en LaTeX (Decretos 001 a 006), especificación técnica DT-001 y compendio en PDF (firmado) |
+| `leyes/firmadas/` | Las 6 leyes en PDF con las firmas del Presidente y del Juez del Estado (12 de diciembre de 2026) |
 | `administracion/` | Manuales para quien administra el servidor (no aparecen en el juego) |
 | `tutoriales/` | Tutoriales cortos por tema (`/tutorial comercio`, `/tutorial duelos`…); aparecen en `/biblioteca` › Guía y tutoriales |
 | `guia/` | **Guía del servidor**: un solo libro con todos los tutoriales; aparece como oficial en `/biblioteca` |

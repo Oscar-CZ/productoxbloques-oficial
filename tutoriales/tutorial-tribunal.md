@@ -85,6 +85,10 @@ Se sortean 3 ciudadanos como jurado. Si te toca: `/jurado 2026-004 confirmar|mod
 
 **Consultar:** `/expedientes` · `/sentencias` · `/antecedentes <jugador>`
 
+## Denuncias y demandas colectivas
+
+Si los mismos hechos afectaron a varias personas, quien denuncia primero la hace colectiva: `/denuncia colectiva Toni <qué pasó>` (o elige **Colectiva** con el Secretario del Juzgado). Los demás la ven en el tablón del Secretario o con `/denuncia colectivas` y se suman con `/denuncia sumarse <exp> <qué les pasó>`. El Juez decide a quién admite; solo se suman casos por **los mismos hechos**.
+
 ## Errores comunes
 
 - **No sé mi número de expediente** → `/expedientes`

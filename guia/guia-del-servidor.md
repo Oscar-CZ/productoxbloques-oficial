@@ -1,6 +1,6 @@
 # Guía del servidor
 
-Bienvenido al Estado de Producto por Bloques. Esta guía es todo lo que necesitas para jugar: cómo funciona el dinero, los eventos, la Biblioteca, el Tribunal y las monturas, paso a paso y con ejemplos. Usa el índice para ir directo a lo que buscas.
+Bienvenido al Estado de Producto por Bloques. Esta guía es todo lo que necesitas para jugar: cómo funciona el dinero, los eventos, la Biblioteca, el Tribunal, las monturas, el Registro Civil y la competencia de La fundación del pueblo, paso a paso y con ejemplos. Usa el índice para ir directo a lo que buscas.
 
 ## Lo básico
 
@@ -8,7 +8,18 @@ Bienvenido al Estado de Producto por Bloques. Esta guía es todo lo que necesita
 - **/saldo** muestra cuántos Productos tienes.
 - **/casa** abre la Casa de Comercio del Estado.
 - **/evento lista** muestra los eventos oficiales.
-- Casi todos los comandos tienen ayuda: **/doc ayuda**, **/evento ayuda**, **/cuenta ayuda**, **/montura**, **/duelo ayuda**.
+- **/pendientes** te dice todo lo que te falta: pagos, plazos del Tribunal, firmas, invitaciones y trámites.
+- Casi todos los comandos tienen ayuda: **/doc ayuda**, **/evento ayuda**, **/cuenta ayuda**, **/montura**, **/duelo ayuda**, **/boda**, **/fundacion ayuda**.
+
+**Los aldeanos de atención.** Si no te sabes los comandos, busca a los aldeanos con nombre en el pueblo y dales clic derecho: abren un menú con botones y, si falta un dato, te lo piden en el chat.
+
+- **Banco del Estado** → saldo, pagar, movimientos, ahorro, préstamos y cuentas de empresa
+- **Casa de Comercio** → comprar al Estado
+- **Juzgado** → denuncias, demandas, demandas colectivas, tus expedientes y duelos
+- **Biblioteca** → leyes, esta guía y los tutoriales
+- **Heraldo** → eventos y La fundación del pueblo
+- **Registro Civil** → bodas y divorcios
+- **Ayuntamiento** y **Herrero** → monturas
 
 **La moneda.** La moneda oficial es el **Producto** (abreviatura **Pr**). Solo existe dentro del servidor: no vale dinero real, no se compra ni se vende con dinero real y no sale del juego. Solo el Tesoro del Estado puede crear Productos.
 
@@ -407,6 +418,30 @@ Pelear con otro jugador solo está permitido en un **duelo aceptado** (CP arts. 
 
 Cada duelo queda registrado: `/duelo registro [jugador]`
 
+### Lección 6 · Denuncias y demandas colectivas
+
+Cuando los mismos hechos afectan a varias personas (por ejemplo, alguien quemó varias casas de la misma calle), no hace falta que cada quien empiece de cero.
+
+**1. Quien denuncia primero la hace colectiva:**
+
+```
+/denuncia colectiva Toni prendió fuego a las casas de la calle norte anoche
+```
+
+O con el Secretario del Juzgado: al terminar te pregunta si es **Individual** o **Colectiva**.
+
+**2. Los demás afectados la buscan** en el tablón del Secretario del Juzgado (**Denuncias y demandas colectivas**) o con `/denuncia colectivas`. Ahí ven contra quién es y qué pasó.
+
+**3. Si te pasó lo mismo, te sumas** contando lo tuyo:
+
+```
+/denuncia sumarse 2026-004 también quemó mi granja de trigo
+```
+
+**4. El Juez decide** si te admite. Si sí, eres **coactor**: te llegan los avisos, puedes presentar pruebas y la sentencia fija la reparación para cada quien.
+
+> **Ojo:** Solo te puedes sumar a casos **colectivos** y por **los mismos hechos**. Si lo tuyo es otro asunto contra la misma persona, presenta tu propia denuncia.
+
 ### Errores comunes
 
 - **No sé mi número de expediente** → `/expedientes`
@@ -418,6 +453,8 @@ Cada duelo queda registrado: `/duelo registro [jugador]`
 ### Chuleta
 
 `/denuncia <jugador|desconocido> <qué pasó>` · `/demanda <jugador> <qué reclamas>` · `/prueba <exp> <texto|enlace|doc:id>`
+
+`/denuncia colectiva <jugador> <qué pasó>` · `/denuncia colectivas` · `/denuncia sumarse <exp> <qué te pasó>` (igual con `/demanda`)
 
 `/contestar <exp> <versión>` · `/audiencia <exp>` · `/aceptar <exp>` · `/conciliar <exp> <propuesta>` · `/recusar <exp> <motivo>`
 
@@ -531,3 +568,74 @@ La mejora vive en la armadura: si se la pones a otro animal, se va con ella. Top
 `/montura prestar|quitar <placa> <jugador>` · `/montura transferir <placa> <jugador>` · `/montura aceptar`
 
 `/montura herrero` · `/montura baja <placa>` · Pagar o comprar cupos: clic derecho al aldeano del ayuntamiento
+
+## 6. Registro Civil y bodas
+
+Dos ciudadanos se pueden casar ante el Registro Civil, como pide la Ley de Ciudadanía (vínculo de pareja). El trámite se hace con el **Oficial del Registro Civil** y lo valida el Juez.
+
+### Lección 1 · Casarse
+
+**1. Pide matrimonio:** dale clic derecho al Oficial del Registro Civil, elige **Solicitar matrimonio**, escribe el nombre de tu pareja y elige tu título (**Esposo**, **Esposa** o **Cónyuge**).
+
+**2. Tu pareja acepta** frente al Oficial, con los dos presentes: elige **Acepto** y su título. Tiene 10 minutos.
+
+**3. Se cobran 100 Pr** a quien pidió matrimonio. Quien esté cerca puede pulsar **Firmar como testigo**.
+
+**4. El Juez firma el acta.** Al firmarla se anuncia la boda a todo el servidor y cada uno recibe su **acta de matrimonio** en un libro.
+
+**Qué debes ver:** tu nombre en rosa con **❤ Esposo** o **❤ Esposa** sobre la cabeza, en la lista de jugadores y en el chat.
+
+> **Consejo:** Si el Juez no firma, se devuelven los 100 Pr. Mientras tanto aparece en `/pendientes`.
+
+### Lección 2 · Título, copia del acta y divorcio
+
+Con el Oficial puedes **cambiar tu título**, pedir una **copia de tu acta** o pedir el **divorcio**. El divorcio no necesita causa y surte efecto de inmediato (Ley de Ciudadanía, art. 17).
+
+### Chuleta
+
+`/boda solicitar <jugador> <esposo|esposa|conyuge>` · `/boda aceptar <título>` · `/boda rechazar` · `/boda cancelar`
+
+`/boda ver [jugador]` · `/boda titulo <título>` · `/boda divorcio`
+
+## 7. La fundación del pueblo
+
+Competencia de construcción de casas de la semana de inauguración. El objetivo es que todos vivamos cerca, en la zona residencial del pueblo. Participar es opcional; las casas las evalúa la administración al final.
+
+### Lección 1 · Registrar tu casa y tu equipo
+
+**1. Párate en tu terreno** de la zona residencial y escribe:
+
+```
+/fundacion registrar Casa del Roble
+```
+
+**2. ¿Vives con alguien?** Invítalo (hasta 4 por casa): `/fundacion invitar Ana`. Ana acepta con `/fundacion aceptar`.
+
+**3. Confirma el equipo** cuando esté completo: `/fundacion confirmar`. Desde ese momento el equipo **ya no cambia**.
+
+**Qué debes ver:** los **Créditos de Construcción** que te tocan: 2,400 por casa, repartidos entre sus integrantes (solo, 2,400; en pareja, 1,200 cada uno; de tres, 800; de cuatro, 600).
+
+### Lección 2 · Comprar materiales
+
+**1. Abre la tienda:** `/fundacion tienda`, o con el Heraldo.
+
+**2. Elige categoría** (madera, piedra, colores, vidrio, decoración, paisajismo) y material, y luego cuánto: 1, 16, 32 o 64.
+
+**3. Revisa tu saldo:** cada botón te dice el total y lo que te quedaría.
+
+> **Ojo:** Los créditos **no son Productos**: no se cambian, no se venden y la tienda no compra de vuelta. Los que no uses **expiran** cuando termina la competencia. Lo que compres es tuyo para siempre. También puedes construir con lo que consigas jugando normal.
+
+Puedes pasar créditos a alguien de tu casa: `/fundacion transferir Ana 200`
+
+### Errores comunes
+
+- **"Primero registra tu casa"** → `/fundacion registrar <nombre>`
+- **"Tu equipo aún no está confirmado"** → quien registró la casa usa `/fundacion confirmar`
+- **"No te cabe en el inventario"** → haz espacio; no se te cobró nada
+- **"Solo puedes pasar créditos a integrantes de tu casa"** → los créditos no salen de la casa
+
+### Chuleta
+
+`/fundacion` · `/fundacion registrar [nombre]` · `/fundacion invitar <jugador>` · `/fundacion aceptar` · `/fundacion confirmar`
+
+`/fundacion tienda` · `/fundacion transferir <integrante> <n>` · `/fundacion mudar` · `/fundacion salir`
